@@ -1382,3 +1382,27 @@ body.light-mode .settings-dropdown .settings-close-btn:hover svg,
 html.light-mode-pre body .settings-dropdown .settings-close-btn:hover svg,
 body.light-mode .filter-dropdown .settings-close-btn:hover svg,
 html.light-mode-pre body .filter-dropdown .settings-close-btn:hover svg { stroke: #111; }
+
+/* ===== "FILTER BLOCKS": round icon buttons for Cancel / Save, side by side on the right ===== */
+#filter-dropdown .filter-btn-cancel,
+#filter-dropdown .filter-btn-save {
+  flex: 0 0 42px;
+  width: 42px;
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#filter-dropdown .filter-actions svg { display: block; pointer-events: none; }
+#filter-dropdown .filter-btn-save svg { width: 20px; height: 20px; }
+#filter-dropdown .filter-btn-cancel svg { width: 18px; height: 18px; }
+#filter-dropdown .filter-btn-cancel { background: rgba(255, 255, 255, 0.08); }
+#filter-dropdown .filter-btn-cancel:hover { background: rgba(255, 255, 255, 0.16); }
+body.light-mode #filter-dropdown .filter-btn-cancel,
+html.light-mode-pre body #filter-dropdown .filter-btn-cancel { background: rgba(0, 0, 0, 0.07); }
+body.light-mode #filter-dropdown .filter-btn-cancel:hover,
+html.light-mode-pre body #filter-dropdown .filter-btn-cancel:hover { background: rgba(0, 0, 0, 0.12); }
