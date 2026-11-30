@@ -103,8 +103,12 @@
             
           </div>
           <div class="filter-actions">
-            <button class="filter-btn-cancel" onclick="cancelFilter()">Cancel</button>
-            <button class="filter-btn-save" onclick="saveFilter()">Save</button>
+            <button type="button" class="filter-btn-cancel" onclick="cancelFilter()" title="Cancel" aria-label="Cancel">
+              <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M114,100l49-49a9.9,9.9,0,0,0-14-14L100,86,51,37A9.9,9.9,0,0,0,37,51l49,49L37,149a9.9,9.9,0,0,0,14,14l49-49,49,49a9.9,9.9,0,0,0,14-14Z"/></svg>
+            </button>
+            <button type="button" class="filter-btn-save" onclick="saveFilter()" title="Save" aria-label="Save">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M21.2287 6.60355C21.6193 6.99407 21.6193 7.62723 21.2287 8.01776L10.2559 18.9906C9.86788 19.3786 9.23962 19.3814 8.84811 18.9969L2.66257 12.9218C2.26855 12.5349 2.26284 11.9017 2.64983 11.5077L3.35054 10.7942C3.73753 10.4002 4.37067 10.3945 4.7647 10.7815L9.53613 15.4677L19.1074 5.89644C19.4979 5.50592 20.1311 5.50591 20.5216 5.89644L21.2287 6.60355Z" fill="currentColor"/></svg>
+            </button>
           </div>
         </div>
       </div>
