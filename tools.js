@@ -6,6 +6,35 @@
 
 
 /* =====================================================================
+   SAFE STORAGE  (pins, "done" marks, drawings, filter choice)
+   ---------------------------------------------------------------------
+   iPhone / iPad Safari gives a site only about 5 MB of storage and throws an
+   error when it is full. The linked-file cache below shares that space, so:
+   if saving fails, the cache is cleared (it is rebuilt by itself) and the save
+   is tried again. These functions never throw, so a tap always does its job.
+   ===================================================================== */
+function storeGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function storeSet(key, val) {
+    try { localStorage.setItem(key, val); return true; } catch (e) {}
+    try {
+        Object.keys(localStorage)
+            .filter(k => k.indexOf('medq_cfg_v1|') === 0)
+            .forEach(k => localStorage.removeItem(k));
+        localStorage.setItem(key, val);
+        return true;
+    } catch (e) { return false; }
+}
+function storeGetSet(key) {              // a saved list, as a Set (empty if missing or damaged)
+    try {
+        const list = JSON.parse(storeGet(key) || '[]');
+        return new Set(Array.isArray(list) ? list : []);
+    } catch (e) { return new Set(); }
+}
+
+
+/* =====================================================================
    LINKED PAGES  -  questions are stored ONCE, in the YEAR files
    ---------------------------------------------------------------------
    YEAR file  (e.g. IBS_End-Block_2024-2025.html)  owns the questions of every subject:
@@ -439,7 +468,7 @@ const PIN_SVG = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2
 
 const UNPIN_SVG = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.1218 1.87023C15.7573 0.505682 13.4779 0.76575 12.4558 2.40261L9.75191 6.73289L11.1969 8.17793C11.2355 8.1273 11.2723 8.07415 11.3071 8.01845L14.1523 3.46191C14.493 2.91629 15.2528 2.8296 15.7076 3.28445L20.6359 8.21274C21.0907 8.66759 21.0041 9.42737 20.4584 9.76806L15.9019 12.6133C15.8462 12.6481 15.793 12.6848 15.7424 12.7234L17.1874 14.1684L21.5177 11.4645C23.1546 10.4424 23.4147 8.16307 22.0501 6.79852L17.1218 1.87023Z" fill="currentColor"></path><path d="M3.56525 8.85242C3.6015 8.26612 3.84962 7.68582 4.32883 7.27422L5.77735 8.72274C5.75784 8.72967 5.73835 8.7368 5.71886 8.74414C5.64516 8.7719 5.61855 8.80285 5.60548 8.82181C5.58877 8.84604 5.56651 8.8937 5.56144 8.97583C5.55046 9.15333 5.62872 9.40686 5.82846 9.6066L14.3137 18.0919C14.5135 18.2916 14.767 18.3699 14.9445 18.3589C15.0266 18.3538 15.0743 18.3316 15.0985 18.3149C15.1175 18.3018 15.1484 18.2752 15.1762 18.2015C15.1835 18.182 15.1907 18.1625 15.1976 18.143L16.6461 19.5915C16.2345 20.0707 15.6542 20.3188 15.0679 20.3551C14.2853 20.4035 13.4808 20.0874 12.8995 19.5061L9.36397 15.9705L2.68394 22.6506C2.29342 23.0411 1.66025 23.0411 1.26973 22.6506C0.879206 22.26 0.879206 21.6269 1.26973 21.2363L7.94975 14.5563L4.41425 11.0208C3.83293 10.4395 3.51687 9.63502 3.56525 8.85242Z" fill="currentColor"></path><path d="M2.00789 2.00786C1.61736 2.39838 1.61736 3.03155 2.00789 3.42207L20.5862 22.0004C20.9767 22.3909 21.6099 22.3909 22.0004 22.0004C22.391 21.6099 22.391 20.9767 22.0004 20.5862L3.4221 2.00786C3.03158 1.61733 2.39841 1.61733 2.00789 2.00786Z" fill="currentColor"></path></svg>`;
 
-const PINNED_QUESTIONS_KEY = 'pinnedQuestions_' + location.pathname; let pinnedQuestions = new Set(JSON.parse(localStorage.getItem(PINNED_QUESTIONS_KEY) || '[]'));
+const PINNED_QUESTIONS_KEY = 'pinnedQuestions_' + location.pathname; let pinnedQuestions = storeGetSet(PINNED_QUESTIONS_KEY);
 const originalQuestionsOrder = allQuestions.slice();
 
 function qLabel(item) { return item.num != null ? item.num : item.n; }
@@ -461,7 +490,7 @@ function togglePin(n) {
     } else {
         pinnedQuestions.add(n);
     }
-    localStorage.setItem(PINNED_QUESTIONS_KEY, JSON.stringify([...pinnedQuestions]));
+    storeSet(PINNED_QUESTIONS_KEY, JSON.stringify([...pinnedQuestions]));
     reorderQuestions();
     try {
         renderQuiz();
@@ -551,7 +580,7 @@ if (!drawingsStore) {
     } catch (e) {}
 }
 function saveDrawings() {
-    try { localStorage.setItem(DRAWINGS_KEY, JSON.stringify(drawingsStore)); } catch (e) {}
+    storeSet(DRAWINGS_KEY, JSON.stringify(drawingsStore));
 }
 
 let drawLayer = null;
@@ -1046,7 +1075,7 @@ function toggleLecturePin(val, ev) {
     if (ev) { ev.stopPropagation(); ev.preventDefault(); }
     const k = lectureKey(val);
     if (pinnedLectures.has(k)) pinnedLectures.delete(k); else pinnedLectures.add(k);
-    try { localStorage.setItem(PINNED_LECTURES_KEY, JSON.stringify([...pinnedLectures])); } catch (e) {}
+    storeSet(PINNED_LECTURES_KEY, JSON.stringify([...pinnedLectures]));
     const wrap = document.querySelector('#lecture-dropdown .lecture-dropdown-items');
     if (wrap) {
         const saved = wrap.scrollTop;
@@ -1059,7 +1088,7 @@ function toggleLectureDone(val, ev) {
     if (ev) { ev.stopPropagation(); ev.preventDefault(); }
     const k = lectureKey(val);
     if (doneLectures.has(k)) doneLectures.delete(k); else doneLectures.add(k);
-    try { localStorage.setItem(DONE_LECTURES_KEY, JSON.stringify([...doneLectures])); } catch (e) {}
+    storeSet(DONE_LECTURES_KEY, JSON.stringify([...doneLectures]));
     const wrap = document.querySelector('#lecture-dropdown .lecture-dropdown-items');
     if (wrap) { const saved = wrap.scrollTop; wrap.innerHTML = renderLectureDropdownItems(); wrap.scrollTop = saved; }
 }
@@ -1711,14 +1740,14 @@ function refreshSubjectDropdown() {
 function toggleSubjectDone(val, ev) {
     if (ev) { ev.stopPropagation(); ev.preventDefault(); }
     if (doneSubjects.has(val)) doneSubjects.delete(val); else doneSubjects.add(val);
-    try { localStorage.setItem(DONE_SUBJECTS_KEY, JSON.stringify([...doneSubjects])); } catch (e) {}
+    storeSet(DONE_SUBJECTS_KEY, JSON.stringify([...doneSubjects]));
     refreshSubjectDropdown();
 }
 
 function toggleSubjectPin(val, ev) {
     if (ev) { ev.stopPropagation(); ev.preventDefault(); }
     if (pinnedSubjects.has(val)) pinnedSubjects.delete(val); else pinnedSubjects.add(val);
-    try { localStorage.setItem(PINNED_SUBJECTS_KEY, JSON.stringify([...pinnedSubjects])); } catch (e) {}
+    storeSet(PINNED_SUBJECTS_KEY, JSON.stringify([...pinnedSubjects]));
     refreshSubjectDropdown();
 }
 
@@ -1727,7 +1756,7 @@ function selectSubjectFilter(subject, el) {
     else currentSubjectFilter = subject;           // the dropdown lists subjects
     deactivateDrawTools(false);   // switching subject turns off pen/eraser everywhere
     currentLecture = "All";
-    try { localStorage.setItem((YEAR_MODE ? 'selectedYear_' : 'selectedSubject_') + location.pathname, subject); } catch (e) {}
+    storeSet((YEAR_MODE ? 'selectedYear_' : 'selectedSubject_') + location.pathname, subject);
     refreshSubjectDropdown();
     handleSearch();
 }
@@ -1905,12 +1934,12 @@ window.addEventListener('storage', function (e) { if (e.key === 'medq_theme' || 
 window.addEventListener('pageshow', applyMainPageTheme);                                                                    // coming back with the Back button
 
 (function () {
-   const saved = localStorage.getItem('selectedSubject_' + location.pathname);
+   const saved = storeGet('selectedSubject_' + location.pathname);
     if (saved && !SINGLE_SUBJECT && (saved === "All" || subjectList.some(x => x.name === saved))) {
         currentSubjectFilter = saved;
     }
     if (YEAR_MODE) {
-        const savedYear = localStorage.getItem('selectedYear_' + location.pathname);
+        const savedYear = storeGet('selectedYear_' + location.pathname);
         if (savedYear && (savedYear === "All" || YEARS[savedYear])) currentYear = savedYear;
     }
     refreshSubjectDropdown();
