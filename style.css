@@ -1406,3 +1406,93 @@ body.light-mode #filter-dropdown .filter-btn-cancel,
 html.light-mode-pre body #filter-dropdown .filter-btn-cancel { background: rgba(0, 0, 0, 0.07); }
 body.light-mode #filter-dropdown .filter-btn-cancel:hover,
 html.light-mode-pre body #filter-dropdown .filter-btn-cancel:hover { background: rgba(0, 0, 0, 0.12); }
+
+
+/* ===== Card three-dot menu, pin / done badges (same look as the lists in tools.css) ===== */
+.card-header { display: flex; align-items: center; margin-bottom: 15px; }
+.card-header h1 { margin: 0; padding-right: 0; min-width: 0; }
+.subject-card.has-badges .card-header { padding-right: 62px; }
+
+.item-menu-btn {
+  flex-shrink: 0; align-self: center;
+  width: 26px; height: 30px; margin: 0 4px 0 -6px; padding: 0;
+  border: none; border-radius: 8px; background: transparent;
+  color: var(--text-dim); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.item-menu-btn svg { width: 18px; height: 18px; display: block; pointer-events: none; }
+.item-menu-btn:hover, .item-menu-btn.menu-open { background-color: rgba(255,255,255,0.1); color: #f1f5f9; }
+body.light-mode .item-menu-btn,
+html.light-mode-pre body .item-menu-btn { color: #555; }
+body.light-mode .item-menu-btn:hover, body.light-mode .item-menu-btn.menu-open,
+html.light-mode-pre body .item-menu-btn:hover { background-color: rgba(0,0,0,0.07); color: #111; }
+
+/* pin / done icons: one little box in the top-right corner of the card */
+.item-badges {
+  display: flex; align-items: center; gap: 5px;
+  padding: 4px 8px; border-radius: 999px;
+  background: rgba(255,255,255,0.1); color: #f0cf6a;
+}
+.card-badges { position: absolute; top: 10px; right: 10px; z-index: 2; }
+body.light-mode .item-badges,
+html.light-mode-pre body .item-badges { background: rgba(0,0,0,0.08); color: #2e7d32; }
+.item-badge { display: flex; width: 16px; height: 16px; }
+.item-badge svg { width: 16px; height: 16px; display: block; }
+
+.item-menu {
+  position: fixed; z-index: 100000;
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 5px; min-width: 150px; box-sizing: border-box;
+  border-radius: 12px; background: #2d2f33; color: #f1f5f9;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  opacity: 0; transform: scale(0.45); will-change: transform, opacity;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.9, 0.6), opacity 0.16s ease-in 0.02s;
+}
+.item-menu.open {
+  opacity: 1; transform: scale(1);
+  transition: transform 0.5s cubic-bezier(0.22, 1.32, 0.36, 1), opacity 0.18s ease-out;
+}
+@media (prefers-reduced-motion: reduce) { .item-menu, .item-menu.open { transition: opacity 0.15s ease; transform: none; } }
+body.light-mode .item-menu,
+html.light-mode-pre body .item-menu { background: #f6f6f6; color: #111; box-shadow: 0 8px 26px rgba(0,0,0,0.14); }
+.item-menu-opt {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border: none; border-radius: 8px;
+  background: transparent; color: inherit; font: inherit;
+  font-size: 0.9rem; font-weight: 500; text-align: left; white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.item-menu-opt:hover { background: rgba(255,255,255,0.1); }
+body.light-mode .item-menu-opt:hover,
+html.light-mode-pre body .item-menu-opt:hover { background: rgba(0,0,0,0.06); }
+.item-menu-opt svg { width: 18px; height: 18px; flex-shrink: 0; display: block; }
+
+/* ===== Edit Profile: round icon buttons for Cancel / Save (same as "Filter blocks") ===== */
+.pm-actions { justify-content: flex-end; gap: 8px; }
+.pm-actions .pm-btn {
+  flex: 0 0 42px; width: 42px; height: 42px; padding: 0; border: none; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.pm-actions .pm-btn svg { display: block; pointer-events: none; }
+.pm-actions .pm-btn-save svg { width: 20px; height: 20px; }
+.pm-actions .pm-btn-cancel svg { width: 18px; height: 18px; }
+.pm-actions .pm-btn-cancel { background: rgba(255,255,255,0.08); color: #ccc; }
+.pm-actions .pm-btn-cancel:hover { background: rgba(255,255,255,0.16); color: #ccc; }
+.pm-actions .pm-btn-save { background: #D5D5D5; color: #111; }
+.pm-actions .pm-btn-save:hover { background: #e6e6e6; color: #111; }
+
+
+/* ===== Card name is the button that opens the Pin / Done menu ===== */
+.card-title-btn {
+  cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; user-select: none;
+  padding: 4px 8px; border-radius: 10px;
+  transition: background 0.2s ease;
+}
+.card-title-btn:hover, .card-title-btn.menu-open { background: rgba(255,255,255,0.05); }
+body.light-mode .card-title-btn:hover, body.light-mode .card-title-btn.menu-open,
+html.light-mode-pre body .card-title-btn:hover { background: rgba(0,0,0,0.05); }
+
+/* name lines up with the links below: the hover box sticks out 8px to the left, the text itself stays in place
+   (needs the extra selector so it beats ".card-header h1 { margin: 0 }") */
+.card-header h1.card-title-btn { margin: -4px 0 -4px -8px; }
