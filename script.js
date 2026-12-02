@@ -545,12 +545,12 @@ const SUBJECT_CARDS_BY_SECTION = {
 msd: [
 
   { title: 'Microbiology 🦠', links: [
-      { label: 'Theory',   badge: '65 MCQs', href: 'MSD/MSD_Microbiology.html' },
+      { label: 'Theory',   badge: '68 MCQs', href: 'MSD/MSD_Microbiology.html' },
       { label: 'Practice', badge: '14 Qs', href: 'MSD/MSD_Microbiology_Practice.html' }
     ] },
 
   { title: 'Pathology 🔬', links: [
-      { label: 'Theory',   badge: '70 MCQs', href: 'MSD/MSD_Pathology.html' },
+      { label: 'Theory',   badge: '67 MCQs', href: 'MSD/MSD_Pathology.html' },
       { label: 'Practice', badge: '8 Qs', href: 'MSD/MSD_Pathology_Practice.html' }
     ] },
 
