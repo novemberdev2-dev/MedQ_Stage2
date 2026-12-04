@@ -568,7 +568,7 @@ msd: [
     ] },
   
   { title: 'Radiology 🩻', links: [
-      { label: 'Theory',   badge: '47 MCQs', href: 'MSD/MSD_Radiology.html' },
+      { label: 'Theory',   badge: '45 MCQs', href: 'MSD/MSD_Radiology.html' },
      { label: 'Practice', badge: '1 Q', href: 'MSD/MSD_Radiology_Practice.html' }
     ] },
   
@@ -624,7 +624,7 @@ msd: [
     ] },
 
      { title: 'Rheumatology 🦴', links: [
-      { label: 'Theory',   badge: '2 MCQs', href: 'MSD/MSD_Rheumatology.html' }
+      { label: 'Theory',   badge: '4 MCQs', href: 'MSD/MSD_Rheumatology.html' }
     ] },
 
     { title: 'Orthopedics 🦾', links: [
