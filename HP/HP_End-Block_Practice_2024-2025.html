@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP_End-Block_Practice_2024-2025</title>
+    <link rel="stylesheet" href="../tools.css?v=2">
+</head>
+<body>
+
+<script>
+/* ---- Settings for THIS page only. Everything else lives in tools.js / tools.css ----
+   PRACTICAL year page: it owns the practical questions of this year (all subjects together).
+   Subject pages (e.g. IBS_Pharmacology.html) list this file in their  yearFiles  and show these
+   questions together with the theory questions, with the same filters.
+
+   Question shapes (n = number, s = subject, l = lecture number: optional here):
+     branch (case + A / B)  { n, s, case: "...", parts: [ { q, a }, { q, a } ], img: "..." }
+     image MCQ              { n, s, q, o: ["...", "..."], a: "C", img: "..." }
+     plain question/answer  { n, s, q, a }
+   "img" can also be a list ["a.png", "b.png"] (shown as A and B). Optional: imgNote, imgStyle, note, repeat.
+   An MCQ answer can be a letter ("C"), "Answer: C", or the text of the option. */
+window.QUIZ_CONFIG = {
+    title:    "HP 🩸",
+    subtitle: "End-Block ·  Practice · 2024-2025",
+    note:     "",
+
+    year: "End-Block ·  Practice · 2024-2025",   // name shown in the subject pages' year filter
+    practical: true,                           // every question in this file is a practical question
+
+    subjects: [
+
+    "Medicine 📘",
+    "Microbiology 🦠",
+    "Pathology 🔬",
+    "Physiology ⚡",
+],
+    
+ 
+
+    subjectFiles: [
+     
+      "HP_Microbiology_Practice.html",
+      "HP_Medicine_Practice.html",
+      "HP_Physiology_Practice.html",
+      "HP_Pathology_Practice.html",
+    ],
+
+    questions: [
+    
+    {
+    n: 1, s: "Physiology", l: "20",
+    parts: [
+        { q: "Identify the cell.", a: "Basophil." },
+        { q: "What is the relative percentage of each type of WBC in the blood?", a: "Differential WBC count." },
+        { q: "Describe its function. It is involved in ___________.", a: "Allergic reactions." }
+    ],
+    img: "../Stage2_Images/HP_EB_2024-2025/HP_EB_2024-2025_001.png"
+  },
+  {
+    n: 2, s: "Physiology", l: "20",
+    parts: [
+        { q: "This method is used for estimation of:", a: "PCV." },
+        { q: "Normal Adult male:", a: "42-52%." },
+        { q: "The Tube that is used in this procedure?", a: "Heparinized capillary tube." }
+    ],
+    img: "../Stage2_Images/HP_EB_2024-2025/HP_EB_2024-2025_002.jpg"
+  },
+  {
+    n: 3, s: "Physiology", l: "20",
+    parts: [
+        { q: "What is this test used for?", a: "Clotting time." },
+        { q: "What is the normal range?", a: "5-8 min." },
+        { q: "Describe physiological conditions in which polycythemia occurs.", a: "Age (at birth), Sex (before puberty and after menopause in females), High altitude, Muscular exercise, After meals." }
+    ],
+    img: "../Stage2_Images/HP_EB_2024-2025/HP_EB_2024-2025_003.png"
+  },
+  {
+    n: 4, s: "Microbiology", l: "20",
+    parts: [
+        { q: "Name of parasite:", a: "Promastigote, Leishmania donovani." },
+        { q: "Two tests, which one is gold standard?", a: "1. PCR detecting Leishmania kinetoplast (gold standard). \n\n 2. Antigen coated dipstick." }
+    ],
+    img: "../Stage2_Images/HP_EB_2024-2025/HP_EB_2024-2025_004.jpg"
+  },
+  {
+    n: 5, s: "Microbiology", l: "20",
+    parts: [
+        { q: "Name of parasite:", a: "Plasmodium Falciparum." },
+        { q: "The stage:", a: "Early trophozoite." }
+    ],
+    img: "../Stage2_Images/HP_EB_2024-2025/HP_EB_2024-2025_005.jpg"
+  },
+  {
+    n: 6, s: "Medicine", l: "20",
+    parts: [
+        { q: "The bleeding:", a: "Petechiae & Purpura." },
+        { q: "Discuss three various causes of thrombocytopenia.", a: "1. Impaired production in bone marrow. \n\n 2. Excess destruction. \n\n 3. Abnormal distribution." }
+    ],
+    img: "../Stage2_Images/HP_EB_2024-2025/HP_EB_2024-2025_006.jpg"
+  },
+  {
+    n: 7, s: "Pathology", l: "20",
+    parts: [
+        { q: "What is your diagnosis?", a: "AML M3." },
+        { q: "In the genetic test, what translocation is seen in this?", a: "t(15:17)." }
+    ],
+    img: "../Stage2_Images/HP_EB_2024-2025/HP_EB_2024-2025_007.jpg"
+  },
+  {
+    n: 8, s: "Pathology", l: "20",
+    parts: [
+        { q: "Describe the blood film.", a: "Hypersegmented neutrophil, with normochromic macrocytic RBCs." },
+        { q: "What is your diagnosis?", a: "Megaloblastic anemia." },
+        { q: "What are the two important laboratory tests used to diagnose?", a: "Serum vitamin B12 and folate levels, and CBC." }
+    ],
+    img: "../Stage2_Images/HP_EB_2024-2025/HP_EB_2024-2025_008.jpg"
+  },
+  {
+    n: 9, s: "Pathology", l: "20",
+    parts: [
+        { q: "Describe the blood film.", a: "Absolute lymphocytosis." },
+        { q: "What is the possible diagnosis based on this finding?", a: "Chronic lymphocytic leukemia (CLL)." },
+        { q: "Discuss what further investigations should be performed to confirm the diagnosis and assess the patient's condition.", a: "Complete Blood Count (CBC), Peripheral Blood Film, Immunophenotyping, Bone Marrow Aspiration, Immunoglobulin Electrophoresis, Cytogenetic Analysis." }
+    ],
+    img: "../Stage2_Images/HP_EB_2024-2025/HP_EB_2024-2025_009.jpg"
+  },
+  {
+    n: 10, s: "Pathology", l: "20",
+    parts: [
+        { q: "What is the possible diagnosis based on this finding?", a: "Acute Myeloid Leukemia (AML)." },
+        { q: "Discuss two various laboratory tests.", a: "CBC, Bone Marrow Aspiration and Biopsy, Immunological Study, Cytogenetic Analysis, Molecular Study." }
+    ],
+    img: "../Stage2_Images/HP_EB_2024-2025/HP_EB_2024-2025_010.jpg"
+  },
+  {
+    n: 11, s: "Pathology", l: "20",
+    parts: [
+        { q: "Describe the blood film.", a: "A & B. Tear drop cells \n\n C. Nucleated RBC \n\n D. Blast \n\n E & F. Giant plt." },
+        { q: "Diagnosis?", a: "Myelofibrosis." },
+        { q: "Further investigations and test?", a: "Bone marrow examination." }
+    ],
+    img: "../Stage2_Images/HP_EB_2024-2025/HP_EB_2024-2025_011.jpg"
+  },
+  {
+    n: 12, s: "Pathology", l: "20",
+    parts: [
+        { q: "Describe the RBC from the blood film.", a: "Microspherocytes, Reticulocytosis." },
+        { q: "Two possible diagnosis?", a: "Hereditary Spherocytosis, Auto Immune Hemolytic Anemia." }
+    ],
+    img: "../Stage2_Images/HP_EB_2024-2025/HP_EB_2024-2025_012.png"
+  }
+
+
+    ]
+};
+</script>
+<script src="../tools.js?v=4"></script>
+</body>
+</html>
