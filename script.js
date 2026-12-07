@@ -373,7 +373,7 @@ const ALL_SECTIONS = [
      ]},
        { title: '2022-2023 Year Exam',   links: [
 
-        { label: 'Final', badge: '44 MCQs', href: 'HP/HP_Final_2022-2023.html' },
+        { label: 'Final', badge: '46 MCQs', href: 'HP/HP_Final_2022-2023.html' },
 
      ]},
      
