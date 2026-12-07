@@ -695,6 +695,10 @@ msd: [
     { title: 'Immunology 🛡️', links: [
       { label: 'Theory',   badge: '2 MCQs', href: 'HP/HP_Immunology.html' }
     ] },
+    
+    { title: 'Community Medicine 🏥', links: [
+      { label: 'Theory',   badge: '1 MCQ', href: 'HP/HP_Community Medicine.html' }
+    ] },
   
   ]
 
