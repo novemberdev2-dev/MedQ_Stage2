@@ -360,50 +360,50 @@ const ALL_SECTIONS = [
     key: 'hp',
     cards: [
      
-     
+      { title: 'Unknown Year Exam',     links: [
+      { label: 'Final', badge: '34 MCQs',  href: 'HP/HP_Final_Unknown-Year.html' },
+      { label: 'Final or End-Block', badge: '117 MCQs',  href: 'HP/HP_Final-or-Endblock_Unknown-Year.html' },
+    
+    ] },
 
       { title: '2021-2022 Year Exam',   links: [
-        { label: 'Final _ 1st Term', badge: '33 MCQs', href: 'HP_Final_2021-2022.html' },
-        { label: 'Final _ 2nd Term', badge: '29 MCQs', href: 'HP_Final2_2021-2022.html' },
+        { label: 'Final _ 1st Term', badge: '33 MCQs', href: 'HP/HP_Final_2021-2022.html' },
+        { label: 'Final _ 2nd Term', badge: '29 MCQs', href: 'HP/HP_Final2_2021-2022.html' },
 
      ]},
        { title: '2022-2023 Year Exam',   links: [
 
-        { label: 'Final', badge: '44 MCQs', href: 'HP_Final_2022-2023.html' },
+        { label: 'Final', badge: '44 MCQs', href: 'HP/HP_Final_2022-2023.html' },
 
      ]},
      
       { title: '2023-2024 Year Exam',   links: [
-        { label: 'End-Block _ Theory', badge: '20 MCQs',  href: 'HP_End-Block_Theory_2023-or-2024.html' },
+        { label: 'End-Block _ Theory', badge: '20 MCQs',  href: 'HP/HP_End-Block_2023-or-2024.html' },
 
-        { label: 'Final', badge: '31 MCQs', href: 'HP_Final_2023-2024.html' },
-        { label: 'Final or End-Block', badge: '11 MCQs', href: 'HP_FinalorEndblock_2023-2024.html' },
+        { label: 'Final', badge: '31 MCQs', href: 'HP/HP_Final_2023-2024.html' },
+        { label: 'Final or End-Block', badge: '11 MCQs', href: 'HP/HP_Final-or-Endblock_2023-2024.html' },
 
      ]},
      
 
 
  { title: '2024-2025 Year Exam',     links: [
-        { label: 'End-Block _ Theory', badge: '22 MCQs',  href: 'HP_End-Block_Theory_2024-2025.html' },
-        { label: 'End-Block _ Practice', badge: '12 Qs',  href: 'HP_End-Block_Practice_2024-2025.html' },
-        { label: 'Final', badge: '29 MCQs',  href: 'HP_Final_2024-2025.html' },
+        { label: 'End-Block _ Theory', badge: '22 MCQs',  href: 'HP/HP_End-Block_2024-2025.html' },
+        { label: 'End-Block _ Practice', badge: '12 Qs',  href: 'HP/HP_End-Block_Practice_2024-2025.html' },
+        { label: 'Final', badge: '29 MCQs',  href: 'HP/HP_Final_2024-2025.html' },
 
 
       ] },
 
 
      { title: '2025-2026 Year Exam',     links: [
-      { label: 'End-Block _ Theory', badge: '27 MCQs',  href: 'HP_End-Block_Theory_2025-2026.html' },
-      { label: 'End-Block _ Practice', badge: '12 Qs',  href: 'HP_End-Block_Practice_2025-2026.html' },
-      { label: 'Final', badge: '31 MCQs',  href: 'HP_Final_2025-2026.html' }
+      { label: 'End-Block _ Theory', badge: '27 MCQs',  href: 'HP/HP_End-Block_2025-2026.html' },
+      { label: 'End-Block _ Practice', badge: '12 Qs',  href: 'HP/HP_End-Block_Practice_2025-2026.html' },
+      { label: 'Final', badge: '31 MCQs',  href: 'HP/HP_Final_2025-2026.html' }
     
     ] },
 
-     { title: 'Unknown Year Exam',     links: [
-      { label: 'Final', badge: '34 MCQs',  href: 'HP_Final_Unknown-Year.html' },
-      { label: 'Final or End-Block', badge: '112 MCQs',  href: 'HP_FinalorEndblock_Unknown-Year.html' },
     
-    ] },
     ]
   },
   
@@ -630,7 +630,74 @@ msd: [
     { title: 'Orthopedics 🦾', links: [
       { label: 'Theory',   badge: '2 MCQs', href: 'MSD/MSD_Orthopedics.html' }
     ] },
+  ],
+
+
+  hp: [
+
+ 
+
+  { title: 'Pathology 🔬', links: [
+      { label: 'Theory',   badge: '204 MCQs', href: 'HP/HP_Pathology.html' },
+      { label: 'Practice', badge: '0 Qs', href: 'HP/HP_Pathology_Practice.html' }
+    ] },
+
+     { title: 'Physiology ⚡', links: [
+      { label: 'Theory',   badge: '67 MCQs', href: 'HP/HP_Physiology.html' },
+      { label: 'Practice', badge: '0 Qs', href: 'HP/HP_Physiology_Practice.html' }
+    ] },
+
+
+     { title: 'Pharmacology 💊', links: [
+      { label: 'Theory',   badge: '67 MCQs', href: 'HP/HP_Pharmacology.html' },
+    ] },
+
+    
+
+     { title: 'Microbiology 🦠', links: [
+      { label: 'Theory',   badge: '27 MCQs', href: 'HP/HP_Microbiology.html' },
+      { label: 'Practice', badge: '0 Qs', href: 'HP/HP_Microbiology_Practice.html' }
+    ] },
+
+
+     { title: 'Histology 🫁', links: [
+      { label: 'Theory',   badge: '16 MCQs', href: 'HP/HP_Histology.html' },
+      { label: 'Practice', badge: '0 Qs', href: 'HP/HP_Histology_Practice.html' }
+    ] },
+
+  
+     { title: 'Medicine 📘', links: [
+      { label: 'Theory',   badge: '15 MCQs', href: 'HP/HP_Medicine.html' },
+      { label: 'Practice', badge: '0 Qs', href: 'HP/HP_Medicine_Practice.html' }
+
+    ] },
+    { title: 'Biochemistry 🧪', links: [
+      { label: 'Theory',   badge: '8 MCQs', href: 'HP/HP_Biochemistry.html' },
+     
+    ] },
+
+  
+  { title: 'Genetics 🧬', links: [
+      { label: 'Theory',   badge: '10 MCQs', href: 'HP/HP_Genetics.html' }
+    ] },
+
+
+   
+
+     { title: 'Medical-Education 📗', links: [
+      { label: 'Theory',   badge: '4 MCQs', href: 'HP/HP_Medical-Education.html' }
+    ] },
+
+  
+ 
+
+
+    { title: 'Immunology 🛡️', links: [
+      { label: 'Theory',   badge: '2 MCQs', href: 'HP/HP_Immunology.html' }
+    ] },
+  
   ]
+
 };
 
 // ===== VIEW MODE (global: By Year / By Subject, set from the header) =====
