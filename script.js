@@ -643,14 +643,15 @@ msd: [
     ] },
 
     
-     { title: 'Pharmacology 💊', links: [
-      { label: 'Theory',   badge: '78 MCQs', href: 'HP/HP_Pharmacology.html' },
-    ] },
-
      { title: 'Physiology ⚡', links: [
-      { label: 'Theory',   badge: '67 MCQs', href: 'HP/HP_Physiology.html' },
+      { label: 'Theory',   badge: '78 MCQs', href: 'HP/HP_Physiology.html' },
       { label: 'Practice', badge: '0 Qs', href: 'HP/HP_Physiology_Practice.html' }
     ] },
+    
+     { title: 'Pharmacology 💊', links: [
+      { label: 'Theory',   badge: '67 MCQs', href: 'HP/HP_Pharmacology.html' },
+    ] },
+
 
 
 
