@@ -642,15 +642,17 @@ msd: [
       { label: 'Practice', badge: '0 Qs', href: 'HP/HP_Pathology_Practice.html' }
     ] },
 
+    
+     { title: 'Pharmacology 💊', links: [
+      { label: 'Theory',   badge: '78 MCQs', href: 'HP/HP_Pharmacology.html' },
+    ] },
+
      { title: 'Physiology ⚡', links: [
       { label: 'Theory',   badge: '67 MCQs', href: 'HP/HP_Physiology.html' },
       { label: 'Practice', badge: '0 Qs', href: 'HP/HP_Physiology_Practice.html' }
     ] },
 
 
-     { title: 'Pharmacology 💊', links: [
-      { label: 'Theory',   badge: '67 MCQs', href: 'HP/HP_Pharmacology.html' },
-    ] },
 
     
 
@@ -678,20 +680,17 @@ msd: [
 
   
   { title: 'Genetics 🧬', links: [
-      { label: 'Theory',   badge: '10 MCQs', href: 'HP/HP_Genetics.html' }
+      { label: 'Theory',   badge: '8 MCQs', href: 'HP/HP_Genetics.html' }
     ] },
 
 
    
 
-     { title: 'Medical-Education 📗', links: [
+     { title: 'Medical Education 📗', links: [
       { label: 'Theory',   badge: '4 MCQs', href: 'HP/HP_Medical-Education.html' }
     ] },
 
   
- 
-
-
     { title: 'Immunology 🛡️', links: [
       { label: 'Theory',   badge: '2 MCQs', href: 'HP/HP_Immunology.html' }
     ] },
