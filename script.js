@@ -362,7 +362,7 @@ const ALL_SECTIONS = [
      
       { title: 'Unknown Year Exam',     links: [
       { label: 'Final', badge: '34 MCQs',  href: 'HP/HP_Final_Unknown-Year.html' },
-      { label: 'Final or End-Block', badge: '117 MCQs',  href: 'HP/HP_Final-or-Endblock_Unknown-Year.html' },
+      { label: 'Final or End-Block', badge: '117 MCQs',  href: 'HP/HP_Final-or-End-Block_Unknown-Year.html' },
     
     ] },
 
@@ -381,7 +381,7 @@ const ALL_SECTIONS = [
         { label: 'End-Block _ Theory', badge: '20 MCQs',  href: 'HP/HP_End-Block_2023-or-2024.html' },
 
         { label: 'Final', badge: '31 MCQs', href: 'HP/HP_Final_2023-2024.html' },
-        { label: 'Final or End-Block', badge: '11 MCQs', href: 'HP/HP_Final-or-Endblock_2023-2024.html' },
+        { label: 'Final or End-Block', badge: '11 MCQs', href: 'HP/HP_Final-or-End-Block_2023-2024.html' },
 
      ]},
      
