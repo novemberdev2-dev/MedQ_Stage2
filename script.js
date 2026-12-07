@@ -688,7 +688,7 @@ msd: [
    
 
      { title: 'Medical Education 📗', links: [
-      { label: 'Theory',   badge: '4 MCQs', href: 'HP/HP_Medical-Education.html' }
+      { label: 'Theory',   badge: '4 MCQs', href: 'HP/HP_Medical Education.html' }
     ] },
 
   
