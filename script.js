@@ -659,9 +659,15 @@ msd: [
 
      { title: 'Microbiology 🦠', links: [
       { label: 'Theory',   badge: '27 MCQs', href: 'HP/HP_Microbiology.html' },
-      { label: 'Practice', badge: '6 Qs', href: 'HP/HP_Microbiology_Practice.html' }
+      { label: 'Practice', badge: '4 Qs', href: 'HP/HP_Microbiology_Practice.html' }
     ] },
 
+    
+     { title: 'Medicine 📘', links: [
+      { label: 'Theory',   badge: '15 MCQs', href: 'HP/HP_Medicine.html' },
+      { label: 'Practice', badge: '1 Q', href: 'HP/HP_Medicine_Practice.html' }
+
+    ] },
 
      { title: 'Histology 🫁', links: [
       { label: 'Theory',   badge: '16 MCQs', href: 'HP/HP_Histology.html' },
@@ -669,11 +675,6 @@ msd: [
     ] },
 
   
-     { title: 'Medicine 📘', links: [
-      { label: 'Theory',   badge: '15 MCQs', href: 'HP/HP_Medicine.html' },
-      { label: 'Practice', badge: '1 Q', href: 'HP/HP_Medicine_Practice.html' }
-
-    ] },
     { title: 'Biochemistry 🧪', links: [
       { label: 'Theory',   badge: '8 MCQs', href: 'HP/HP_Biochemistry.html' },
      
