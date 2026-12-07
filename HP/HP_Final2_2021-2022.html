@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP_Final2_2021-2022</title>
+    <link rel="stylesheet" href="../tools.css?v=1">
+</head>
+<body>
+
+<script>
+/* ---- Settings for THIS page only. Everything else lives in tools.js / tools.css ----
+   This page OWNS the questions of this year (all subjects together).
+   To make another year page: copy this file, change  subtitle  and  year,  and replace the questions.
+   Subject names, emoji and lecture names are read from the subject files below (they are NOT written here). */
+window.QUIZ_CONFIG = {
+    title:    "HP 🩸",
+    subtitle: "Final · 2021-2022 · 2nd Trial",
+    note:     "",                       // optional note shown under the heading
+
+    // The year name. Subject pages show it in their year filter, so write it exactly the way you want it shown.
+    year: "Final _ 2021-2022 _ 2nd Trial",
+
+    // ONE subject only in this year? Remove the // before the next line and write the subject name.
+    // The filter icon then disappears, and  s  is not needed in the questions (the subjects list below is ignored).
+    // subject: "Anatomy 🦴",
+
+    // Subjects shown in the filter list (order = order in the list). Write the emoji after the name.
+    // A subject used by a question but NOT written here is still added automatically (without emoji).
+    subjects: [
+      
+  "Biochemistry 🧪",
+   "Bioethics ⚖️",
+   "Community Medicine 🏥",
+   "Genetics 🧬",
+ "Histology 🫁",
+ "Medicine 📘",
+"Microbiology 🦠",
+"Pathology 🔬",
+ "Pharmacology 💊",
+ "Physiology ⚡",
+    ],
+
+    // Subject files: OPTIONAL. Only read (if they exist) for a subject's emoji and lecture names. Missing files are ignored.
+    subjectFiles: [
+
+  "HP_Biochemistry.html",
+  "HP_Bioethics.html",
+  "HP_Community Medicine.html",
+  "HP_Genetics.html",
+  "HP_Histology.html",
+  "HP_Medicine.html",
+  "HP_Microbiology.html",
+  "HP_Pathology.html",
+  "HP_Pharmacology.html",
+  "HP_Physiology.html",
+  
+  
+    ],
+
+    // Each question:  n = number (unique per subject inside THIS file) · s = subject name · l = lecture number
+    // A question that belongs to two years: copy it into both year files.
+    questions: [
+ { n: 1, s: "Pathology", l: 20, q: "Which of the following clinical features is least probable or typical in iron deficiency anemia (IDA)?", o: ["A. Microcytic anemia", "B. Splenomegaly", "C. Koilonychia", "D. Low ferritin", "E. Fatigue"], a: "B" },
+{ n: 2, s: "Pathology", l: 20, q: "A leukoerythroblastic blood picture with prominent teardrop-shaped erythrocytes (dacryocytes) is highly characteristic of:", o: ["A. Idiopathic myelofibrosis", "B. Polycythemia vera", "C. Aplastic anemia", "D. Chronic myeloid leukemia", "E. Iron deficiency anemia"], a: "A" },
+{ n: 3, s: "Pathology", l: 20, q: "Which of the following statements is CORRECT regarding Chronic Myeloid Leukemia (CML)?", o: ["A. It is resistant to tyrosine kinase inhibitor therapy in most patients. ", "B. It is characterized by a lack of mature granulocytes.", "C. It is typically negative for the Philadelphia chromosome.", "D. It always presents as an acute pancytopenia.", "E. It has a better prognosis than Acute Myeloid Leukemia (AML)."], a: "E" },
+{ n: 4, s: "Microbiology", l: 20, q: "What is the infective stage of the Plasmodium parasite responsible for transmitting malaria to humans? (matching question)", o: ["A. Trophozoite", "B. Merozoite", "C. Gametocyte", "D. Sporozoite", "E. Amastigote"], a: "D" },
+{ n: 5, s: "Pharmacology", l: 20, q: "Which of the following combinations correctly matches a physiological substance with a drug that inhibits its synthesis through cyclooxygenase (COX) inhibition?", o: ["A. Histamine + Diphenhydramine", "B. Leukotrienes + Montelukast", "C. Bradykinin + Enalapril", "D. Thromboxane + Aspirin", "E. Nitric oxide + Nitroglycerin"], a: "D" },
+{ n: 6, s: "Pathology", l: 20, q: "Which haematological abnormality is most frequently observed in Acute Lymphoblastic Leukemia (ALL) due to bone marrow crowding?", o: ["A. Polycythemia", "B. Thrombocytosis", "C. Thrombocytopenia", "D. Leukocytosis with neutrophils only", "E. Normal platelet count"], a: "C" },
+{ n: 7, s: "Pathology", l: 20, q: "Regarding red blood cell morphology, which description is WRONG for iron deficiency anemia (IDA)?", o: ["A. Microcytic", "B. Hypochromic", "C. Anisocytosis", "D. Macrocytic", "E. Poikilocytosis"], a: "D" },
+{ n: 8, s: "Pathology", l: 20, q: "Which of the following hematological changes commonly occurs after surgery, strenuous exercise, or acute emotional stress?", o: ["A. Leukopenia", "B. Pancytopenia", "C. Aplastic crisis", "D. Pure red cell aplasia", "E. Leukocytosis"], a: "E" },
+{ n: 9, s: "Histology", l: 20, q: "The stroma of the thymus consists of star-shaped epithelial reticular cells that are joined together by:", o: ["A. Gap junctions", "B. Tight junctions", "C. Desmosomes", "D. Hemidesmosomes", "E. Focal adhesions"], a: "C" },
+{ n: 10, s: "Medicine", l: 20, q: "Which of the following clinical indicators is most valuable for assessing the true clinical severity of bleeding tendencies?", o: ["A. Spontaneous bleeding history", "B. Isolated prolonged aPTT value", "C. In vitro platelet aggregation curves", "D. Plasma fibrinogen level", "E. Bleeding time estimation"], a: "A" },
+{ n: 11, s: "Pharmacology", l: 20, q: "Which of the following medications is administered intravenously as a specific antidote to reverse a heparin overdose?", o: ["A. Protamine sulphate", "B. Flumazenil", "C. Aminocaproic acid", "D. Idarucizumab", "E. Vitamin K"], a: "A" },
+{ n: 12, s: "Physiology", l: 20, q: "Regarding erythrocyte physiology, which of the following statements is WRONG?", o: ["A. They contain large amounts of carbonic anhydrase.", "B. They are needed for bile salt synthesis.", "C. They transport oxygen as oxyhemoglobin.", "D. They lack nuclei and mitochondria when mature.", "E. They have a lifespan of approximately 120 days."], a: "B" },
+{ 
+  n: 13,
+  s: "Pathology",
+  l: 20,
+  q: "Which of the following statements regarding multiple myeloma is INCORRECT?",
+  o: [
+    "A. It is a malignant proliferation of plasma cells.",
+    "B. Bone pain is a common clinical feature.",
+    "C. Monoclonal immunoglobulin (M protein) is often detected in serum or urine.",
+    "D. Bone marrow plasma cells typically account for 4–10% of all marrow cells.",
+    "E. Osteolytic bone lesions are characteristic findings."
+  ],
+  a: "D"
+},
+{ n: 14, s: "Pathology", l: 20, q: "The presence of spherical red blood cells (spherocytes) on a peripheral blood smear is most characteristic of which of the following conditions? (matching question)", o: ["A. Iron deficiency anemia", "B. Sickle cell anemia", "C. Hereditary spherocytosis", "D. β-thalassemia major", "E. Glucose-6-phosphate dehydrogenase (G6PD) deficiency"], a: "C" },
+{ n: 15, s: "Pathology", l: 20, q: "Which of the following hematological disorders is typically characterized by the absence of organ enlargement and the lack of abnormal cells in the peripheral blood? (matching question)", o: ["A. Acute leukemia", "B. Chronic myeloid leukemia", "C. Aplastic anemia", "D. Multiple myeloma", "E. Chronic lymphocytic leukemia"], a: "C" },
+{ n: 16, s: "Pathology", l: 20, q: "Which of the following thrombolytic agents promots the convertion of plasminogen into active plasmin?", o: ["A. Aminocaproic acid", "B. Streptokinase", "C. Vitamin K", "D. Heparin", "E. Warfarin"], a: "B" },
+{ n: 17, s: "Pathology", l: 20, q: "_________ is a rare but serious type of brain damage in newborns caused by severe hyperbilirubinemia in the blood and brain. ", o: ["A. Gilbert syndrome", "B. Wilson's disease", "C. Crigler-Najjar syndrome", "D. Dubin-Johnson syndrome", "E. Kernicterus"], a: "E" },
+{ n: 18, s: "Physiology", l: 20, q: "Which of the following statements is WRONG regarding the physiological properties of plasma albumin?", o: ["A. It is the primary determinant of plasma oncotic pressure.", "B. It carries a net negative charge at physiological pH.", "C. It acts as a transport protein for bilirubin and fatty acids.", "D. It is synthesized exclusively by the liver.", "E. It filters freely through healthy glomeruli."], a: "E" },
+{ n: 19, s: "Pathology", l: 20, q: "The presence of Heinz bodies inside erythrocytes on a crystal violet stain is a hallmark of which condition?", o: ["A. Iron deficiency anemia", "B. Beta-thalassemia major", "C. G6PD deficiency", "D. Hereditary spherocytosis", "E. Aplastic anemia"], a: "C" },
+{ n: 20, s: "Physiology", l: 20, q: "In a major ABO blood mismatch hemolytic transfusion reaction, which primary immunologic event occurs?", o: ["A. Antibodies in the donor blood destroy host leukocytes", "B. Host T-cells directly phagocytose donor platelets", "C. Pre-existing antibodies in the recipient bind with antigens on the donor erythrocytes", "D. Complement proteins prevent donor red cells from carrying oxygen", "E. Recipient antigens neutralize donor plasma proteins"], a: "C" },
+{ n: 21, s: "Pathology", l: 20, q: "A severe microcytic anemia in a young child with hepatosplenomegaly, skeletal changes, and a total absence of HbA is diagnostic of: (matching & case question)", o: ["A. Thalassemia minor", "B. Thalassemia major", "C. Iron deficiency anemia", "D. Aplastic anemia", "E. Hereditary spherocytosis"], a: "B" },
+{ n: 22, s: "Pathology", l: 20, q: "An increased eosinophil count is most commonly associated with which of the following conditions?", o: ["A. Viral infection", "B. Aplastic anemia", "C. Iron deficiency anemia", "D. Bacterial sepsis", "E. Parasitic infection"], a: "E" },
+{ n: 23, s: "Medicine", l: 20, q: "A child presents with enlarged lymph nodes and an increased number of blast cells on peripheral blood smear. Which of the following is the most appropriate next investigation to confirm the diagnosis?", o: ["A. Lymph node ultrasound", "B. Bone marrow aspiration and biopsy", "C. Chest X-ray", "D. Coagulation profile", "E. Serum protein electrophoresis"], a: "B" },
+{ n: 24, s: "Histology", l: 20, q: "In the histological structure of a lymph node, B-cell rich lymphoid follicles are predominantly located within which region?", o: ["A. Medullary cords", "B. Medullary sinuses", "C. Paracortex", "D. Cortex", "E. Hilum"], a: "D" },
+{ n: 25, s: "Pharmacology", l: 20, q: "Aminocaproic acid prevents fibrinolysis and limits clot breakdown through the competitive inhibition of:", o: ["A. Thrombin activation", "B. Plasminogen activation into plasmin", "C. Cyclooxygenase-1 pathway", "D. Antithrombin III binding", "E. Factor Xa synthesis"], a: "B" },
+{ n: 26, s: "Microbiology", l: 20, q: "The presence of delicate 'ring-stage' trophozoites within normal-sized erythrocytes on a thin blood smear is indicative of:", o: ["A. Plasmodium falciparum", "B. Plasmodium vivax", "C. Plasmodium ovale", "D. Plasmodium malariae", "E. Leishmania donovani"], a: "A" },
+{ n: 27, s: "Pathology", l: 20, q: "Which of the following clinical findings is NOT typically associated with hemophilia A?", o: ["A. Hemarthrosis", "B. Deep muscle hematomas", "C. Prolonged bleeding after trauma", "D. Petechiae", "E. Excessive bleeding after surgical procedures"], a: "D" },
+{ n: 28, s: "Pathology", l: 20, q: "Which of the following is NOT a typical renal manifestation or complication of multiple myeloma?", o: ["A. Cast nephropathy", "B. AL amyloidosis of the kidney", "C. Light-chain deposition disease", "D. Hyperuricemia", "E. Renal insufficiency"], a: "D" },
+{ n: 29, s: "Microbiology", l: 20, q: "A patient presents with a severe malignant fever reaching 40°C, accompanied by neurological symptoms and high parasitemia. What is the agent? (case question)", o: ["A. Plasmodium vivax", "B. Plasmodium malariae", "C. Plasmodium falciparum", "D. Plasmodium ovale", "E. Leishmania donovani"], a: "C" },
+
+    ]
+};
+</script>
+<script src="../tools.js?v=3"></script>
+</body>
+</html>

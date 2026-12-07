@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP_Final_2021-2022</title>
+    <link rel="stylesheet" href="../tools.css?v=1">
+</head>
+<body>
+
+<script>
+/* ---- Settings for THIS page only. Everything else lives in tools.js / tools.css ----
+   This page OWNS the questions of this year (all subjects together).
+   To make another year page: copy this file, change  subtitle  and  year,  and replace the questions.
+   Subject names, emoji and lecture names are read from the subject files below (they are NOT written here). */
+window.QUIZ_CONFIG = {
+    title:    "HP 🩸",
+    subtitle: "Final · 2021-2022",
+    note:     "",                       // optional note shown under the heading
+
+    // The year name. Subject pages show it in their year filter, so write it exactly the way you want it shown.
+    year: "Final _ 2021-2022",
+
+    // ONE subject only in this year? Remove the // before the next line and write the subject name.
+    // The filter icon then disappears, and  s  is not needed in the questions (the subjects list below is ignored).
+    // subject: "Anatomy 🦴",
+
+    // Subjects shown in the filter list (order = order in the list). Write the emoji after the name.
+    // A subject used by a question but NOT written here is still added automatically (without emoji).
+    subjects: [
+      
+  "Biochemistry 🧪",
+   "Bioethics ⚖️",
+   "Community Medicine 🏥",
+   "Genetics 🧬",
+ "Histology 🫁",
+ "Medicine 📘",
+"Microbiology 🦠",
+"Pathology 🔬",
+ "Pharmacology 💊",
+ "Physiology ⚡",
+    ],
+
+    // Subject files: OPTIONAL. Only read (if they exist) for a subject's emoji and lecture names. Missing files are ignored.
+    subjectFiles: [
+
+  "HP_Biochemistry.html",
+  "HP_Bioethics.html",
+  "HP_Community Medicine.html",
+  "HP_Genetics.html",
+  "HP_Histology.html",
+  "HP_Medicine.html",
+  "HP_Microbiology.html",
+  "HP_Pathology.html",
+  "HP_Pharmacology.html",
+  "HP_Physiology.html",
+  
+  
+    ],
+
+    // Each question:  n = number (unique per subject inside THIS file) · s = subject name · l = lecture number
+    // A question that belongs to two years: copy it into both year files.
+    questions: [
+ { n: 1, s: "Pharmacology", l: 20, q: "A patient on warfarin therapy presents with severe bleeding. Which of the following should be administered immediately as a specific antidote?", o: ["A. Protamine sulfate", "B. Aminocaproic acid", "C. Idarucizumab", "D. Andexanet alfa", "E. Vitamin K injection"], a: "E" },
+{ n: 2, s: "Pharmacology", l: 20, q: "A patient is transitioned from heparin to warfarin. After one week of continuous warfarin therapy and stopping heparin, which parameter do doctors need to monitor exclusively?", o: ["A. Activated partial thromboplastin time (aPTT) only", "B. Prothrombin time (PT) / INR only", "C. Bleeding time", "D. Both aPTT and PT", "E. Platelet count"], a: "B" },
+{ n: 3, s: "Pharmacology", l: 20, q: "Why is low-molecular-weight heparin (LMWH) preferred in many patients?", o: ["A. Associated with a higher risk of HIT", "B. Administered via continuous intravenous infusion only", "C. Useful or easier to manage in outpatients", "D. Monitored daily using the aPTT assay", "E. Reversible completely with vitamin K"], a: "C" },
+{ n: 4, s: "Pharmacology", l: 20, q: "Which of the following medications should NOT be used in a patient suffering from an acute flare of gout?", o: ["A. Aspirin", "B. Ibuprofen", "C. Naproxen", "D. Indomethacin", "E. Acetaminophen"], a: "A" },
+{ n: 5, s: "Pharmacology", l: 20, q: "Epoetin alfa is not indicated for the treatment of anemia caused by which of the following conditions?", o: ["A. Iron deficiency anemia", "B. Anemia due to chronic kidney disease", "C. Chemotherapy-induced anemia", "D. Hemolytic anemia", "E. Zidovudine-induced anemia"], a: "D" },
+{ n: 6, s: "Pharmacology", l: 20, q: "Aminocaproic acid is primarily used as which of the following types of drugs?", o: ["A. Anticoagulant", "B. Antiplatelet agent", "C. Thrombolytic agent", "D. Antithrombolytic", "E. Vitamin K antagonist"], a: "D" },
+
+{ n: 7, s: "Histology", l: 20, q: "Which type of bone marrow is characterized by the presence of numerous fat cells and serves mainly as a storage site for adipose tissue?", o: ["A. Red bone marrow", "B. Spongy bone marrow", "C. Compact bone marrow", "D. Hematopoietic marrow", "E. Yellow bone marrow"], a: "E" },
+{ n: 8, s: "Histology", l: 20, q: "Reticular epithelial cells play a critical role in the structural support and T-cell maturation within which organ?", o: ["A. Spleen", "B. Thymus", "C. Lymph node", "D. Thyroid gland", "E. Bone marrow"], a: "B" },
+
+{ n: 9, s: "Biochemistry", l: 20, q: "Which of the following statements is TRUE regarding the pentose phosphate pathway?", o: ["A. It produces carbon dioxide during the oxidative phase", "B. It is the main pathway for ATP production in cells", "C. It occurs only in skeletal muscle cells", "D. It converts glucose directly into pyruvate", "E. It does not generate any reducing equivalents"], a: "A" },
+
+{ n: 10, s: "Pathology", l: 20, q: "Polycythemia vera is a myeloproliferative neoplasm characteristically associated with which molecular abnormality?", o: ["A. BCR-ABL translocation", "B. JAK2 mutation", "C. BRAF V600E mutation", "D. MYC amplification", "E. TP53 deletion"], a: "B" },
+{ n: 11, s: "Pathology", l: 20, q: "Regarding iron deficiency anemia (IDA), which of the following morphologic descriptions is WRONG?", o: ["A. Microcytic red blood cells", "B. Hypochromic red blood cells", "C. Macrocytic red blood cells", "D. Anisocytosis", "E. Poikilocytosis"], a: "C" },
+{ n: 12, s: "Pathology", l: 20, q: "Which of the following organs is NOT a normal site of hemopoiesis during human development?", o: ["A. Bone marrow", "B. Liver", "C. Spleen", "D. Yolk sac", "E. Kidney"], a: "E" },
+{ n: 13, s: "Pathology", l: 20, q: "A patient presenting with symptoms highly suggestive of hemophilia should undergo which laboratory workup? (case question)", o: ["A. Bleeding time + Factor VII assay", "B. Prothrombin time (PT) + Factor X assay", "C. Thrombin time + D-dimer test", "D. Activated partial thromboplastin time (aPTT) + Factor VIII & IX assays", "E. Platelet aggregation studies"], a: "D" },
+{ n: 14, s: "Pathology", l: 20, q: "An adolescent male presents with severe epistaxis and a highly vascular mass located at the posterior nasal wall. What is the most likely diagnosis? (matching question)", o: ["A. Sinonasal papilloma", "B. Juvenile nasopharyngeal angiofibroma", "C. Squamous cell carcinoma", "D. Nasopharyngeal carcinoma", "E. Esthesioneuroblastoma"], a: "B" },
+{ n: 15, s: "Pathology", l: 20, q: "Chronic lymphocytic leukemia (CLL) is best defined as a neoplastic proliferation of which cells? (matching question)", o: ["A. Immature blast cells only", "B. Multipotent hematopoietic stem cells", "C. Plasmacytoid monocytes", "D. Granulocytes and their precursors", "E. Mature and maturing neoplastic lymphocytes"], a: "E" },
+{ n: 16, s: "Pathology", l: 20, q: "Acute promyelocytic leukemia (APL), a subtype of AML, is characteristically associated with which chromosomal translocation?", o: ["A. t(9;22)", "B. t(8;14)", "C. t(15;17)", "D. t(11;14)", "E. t(12;21)"], a: "C" },
+{ n: 17, s: "Pathology", l: 20, q: "To confirm a diagnosis of acute leukemia in a bone marrow aspirate, the proportion of lymphoblasts or myeloblasts must exceed what threshold?", o: ["A. > 5%", "B. > 10%", "C. > 20%", "D. > 50%", "E. > 80%"], a: "C" },
+{ n: 18, s: "Pathology", l: 20, q: "Which of the following conditions is NOT associated with the development of polycythemia?", o: ["A. Chronic hypoxia due to lung disease", "B. High altitude exposure", "C. Polycythemia vera", "D. Acute myeloid leukemia (AML)", "E. Renal tumors producing erythropoietin"], a: "D" },
+{ n: 19, s: "Pathology", l: 20, q: "A child presents with low MCH, low MCV, decreased hemoglobin, and elevated hemoglobin A2 levels. What is the diagnosis?", o: ["A. Iron deficiency anemia", "B. Beta-thalassemia carrier (heterozygous)", "C. Alpha-thalassemia trait", "D. Sickle cell trait", "E. Aplastic anemia"], a: "B" },
+{ n: 20, s: "Pathology", l: 20, q: "The Philadelphia chromosome results from a translocation between chromosomes 9 and 22, producing which of the following gene fusions?", o: ["A. BCR-ABL fusion gene", "B. MYC-BCL2 fusion gene", "C. PML-RARA fusion gene", "D. EWS-FLI1 fusion gene", "E. JAK2-STAT5 fusion gene"], a: "A" },
+{ n: 21, s: "Pathology", l: 20, q: "Which of the following conditions is NOT a recognized cause of iron deficiency anemia (IDA)?", o: ["A. Chronic gastrointestinal bleeding", "B. Poor dietary intake", "C. Hookworm infestation", "D. Hepatic cell carcinoma", "E. Pregnancy"], a: "D" },
+{ n: 22, s: "Pathology", l: 20, q: "A patient has a prolonged prothrombin time (PT) with normal platelet count and bleeding time. Deficiency of which coagulation factor is the most likely cause?", o: ["A. Factor VIII deficiency", "B. Factor IX deficiency", "C. Factor VII deficiency", "D. Factor XII deficiency", "E. Fibrinogen deficiency"], a: "C" },
+{ n: 23, s: "Pathology", l: 20, q: "A patient with heterozygous β-thalassemia (β-thalassemia trait) shows which characteristic finding on hemoglobin analysis?", o: ["A. Decreased HbA2 level", "B. Complete absence of β-globin chains", "C. Absence of HbF", "D. Increased HbS production", "E. Increased HbA2 level"], a: "E" },
+
+{ n: 24, s: "Physiology", l: 20, q: "Rho(D) immune globulin (RhoGAM) prevents hemolytic disease of the newborn by targeting which type of antigen?", o: ["A. Visible ABO antigens on maternal red cells", "B. Invisible RhD antigens on fetal red cells", "C. Platelet surface antigens", "D. White blood cell antigens", "E. Complement proteins in maternal plasma"], a: "B" },
+{ n: 25, s: "Physiology", l: 20, q: "The clumping of particulate antigens when mixed with their specific corresponding antibodies is termed:", o: ["A. Agglutination", "B. Precipitation", "C. Opsonization", "D. Lysis", "E. Neutralization"], a: "A" },
+{ n: 26, s: "Physiology", l: 20, q: "Regarding the physiological functions of erythrocytes, which statement is WRONG?", o: ["A. Transport of oxygen from lungs to tissues", "B. Buffering of hydrogen ions via hemoglobin", "C. Transport of carbon dioxide as bicarbonate", "D. It is needed for bile salt synthesis", "E. Maintaining blood viscosity"], a: "D" },
+{ n: 27, s: "Physiology", l: 20, q: "Which class of endothelial adhesion receptors mediates the initial rolling phase of leukocyte extravasation?", o: ["A. Integrins", "B. Selectins", "C. Cadherins", "D. Immunoglobulin superfamily (ICAM)", "E. Claudins"], a: "B" },
+{ n: 28, s: "Physiology", l: 20, q: "Which of the following statements regarding albumin is WRONG?", o: ["A. It is the major plasma protein", "B. It contributes significantly to plasma oncotic pressure", "C. It is synthesized by the liver", "D. It is freely filtered through the glomeruli of the kidneys", "E. It serves as a carrier protein for many endogenous and exogenous substances"], a: "D" },
+
+{ n: 29, s: "Microbiology", l: 20, q: "Which of the following diseases can cause gastroenteritis in children?", o: ["A. Paratyphoid fever", "B. Tetanus", "C. Diphtheria", "D. Tuberculosis", "E. Syphilis"], a: "A" },
+{ n: 30, s: "Microbiology", l: 20, q: "Which of the following is a zoonotic infectious disease transmitted from animals to humans?", o: ["A. Brucellosis", "B. Cholera", "C. Shigellosis", "D. Diphtheria", "E. Gonorrhea"], a: "A" },
+{ n: 31, s: "Microbiology", l: 20, q: "Undulant (intermittent) fever is a characteristic clinical feature of infection caused by which of the following organisms?", o: ["A. Vibrio cholerae", "B. Salmonella Typhi", "C. Brucella melitensis", "D. Shigella dysenteriae", "E. Corynebacterium diphtheriae"], a: "C" },
+
+{ n: 32, s: "Medicine", l: 20, q: "Which of the following laboratory findings is NOT characteristic of iron deficiency anemia?", o: ["A. Low serum ferritin", "B. Increased total iron-binding capacity (TIBC)", "C. Microcytic hypochromic red blood cells", "D. Decreased transferrin saturation", "E. Hyperferremia (increased serum iron)"], a: "E" },
+{ n: 33, s: "Medicine", l: 20, q: "Which of the following statements regarding smoking is correct?", o: ["A. It increases the risk of chronic obstructive pulmonary disease (COPD)", "B. It is not a cause of chronic bronchitis", "C. It can lead to secondary polycythemia", "D. It does not typically cause pallor", "E. It increases the risk of cardiovascular disease"], a: "D" },
+
+
+    ]
+};
+</script>
+<script src="../tools.js?v=3"></script>
+</body>
+</html>

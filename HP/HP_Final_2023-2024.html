@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP_Final_2023-2024</title>
+    <link rel="stylesheet" href="../tools.css?v=1">
+</head>
+<body>
+
+<script>
+/* ---- Settings for THIS page only. Everything else lives in tools.js / tools.css ----
+   This page OWNS the questions of this year (all subjects together).
+   To make another year page: copy this file, change  subtitle  and  year,  and replace the questions.
+   Subject names, emoji and lecture names are read from the subject files below (they are NOT written here). */
+window.QUIZ_CONFIG = {
+    title:    "HP 🩸",
+    subtitle: "Final · 2023-2024",
+    note:     "",                       // optional note shown under the heading
+
+    // The year name. Subject pages show it in their year filter, so write it exactly the way you want it shown.
+    year: "Final _ 2023-2024",
+
+    // ONE subject only in this year? Remove the // before the next line and write the subject name.
+    // The filter icon then disappears, and  s  is not needed in the questions (the subjects list below is ignored).
+    // subject: "Anatomy 🦴",
+
+    // Subjects shown in the filter list (order = order in the list). Write the emoji after the name.
+    // A subject used by a question but NOT written here is still added automatically (without emoji).
+    subjects: [
+      
+  "Biochemistry 🧪",
+   "Bioethics ⚖️",
+   "Community Medicine 🏥",
+   "Genetics 🧬",
+ "Histology 🫁",
+ "Medicine 📘",
+"Microbiology 🦠",
+"Pathology 🔬",
+ "Pharmacology 💊",
+ "Physiology ⚡",
+ "Immunology 🛡️",
+    ],
+
+    // Subject files: OPTIONAL. Only read (if they exist) for a subject's emoji and lecture names. Missing files are ignored.
+    subjectFiles: [
+
+  "HP_Biochemistry.html",
+  "HP_Bioethics.html",
+  "HP_Community Medicine.html",
+  "HP_Genetics.html",
+  "HP_Histology.html",
+  "HP_Medicine.html",
+  "HP_Microbiology.html",
+  "HP_Pathology.html",
+  "HP_Pharmacology.html",
+  "HP_Physiology.html",
+  
+  
+    ],
+
+    // Each question:  n = number (unique per subject inside THIS file) · s = subject name · l = lecture number
+    // A question that belongs to two years: copy it into both year files.
+    questions: [
+ 
+
+   { "n": 1, "s": "Physiology", "l": 20, "q": "What is the primary function of Rho(D) immune globulin (RhoGAM)?", "o": ["A. It binds to maternal Rh antigens and masks them from the fetal immune system.", "B. It binds to fetal Rh antigens and masks them from the mother's immune system.", "C. It binds to maternal antibodies and prevents placental transfer to the fetus.", "D. It binds to fetal red blood cells and stimulates their production.", "E. It binds to maternal lymphocytes and suppresses their immune response."], "a": "B" },
+{ "n": 2, "s": "Physiology", "l": 20, "q": "What happens during an ABO-incompatible blood transfusion?", "o": ["A. Donor antibodies destroy the recipient's red blood cells.", "B. Platelets aggregate within the donor blood.", "C. Recipient antibodies bind to antigens on the donor's red blood cells.", "D. Complement activation is completely inhibited.", "E. Donor plasma binds to recipient leukocytes."], "a": "C" },
+{ "n": 3, "s": "Physiology", "l": 20, "q": "In hemolytic disease of the newborn (HDN), destruction primarily involves which of the following?", "o": ["A. Platelets and IgM.", "B. Red blood cells and IgG.", "C. Neutrophils and IgA.", "D. Lymphocytes and IgE.", "E. Plasma cells and IgM."], "a": "B" },
+{ "n": 4, "s": "Physiology", "l": 20, "q": "Which of the following is an important coagulation factor?", "o": ["A. Albumin.", "B. Hemoglobin.", "C. Fibrinogen.", "D. Transferrin.", "E. Ceruloplasmin."], "a": "C" },
+{ "n": 5, "s": "Physiology", "l": 20, "q": "Which factor initiates the extrinsic pathway of blood coagulation?", "o": ["A. Factor VIII.", "B. Factor IX.", "C. Factor XII.", "D. Factor III.", "E. Factor XIII."], "a": "D" },
+{ "n": 6, "s": "Physiology", "l": 20, "q": "Which coagulation factor is common to both the intrinsic and extrinsic coagulation pathways?", "o": ["A. Factor VII.", "B. Factor IX.", "C. Factor XII.", "D. Factor VIII.", "E. Factor X."], "a": "E" },
+{ "n": 7, "s": "Physiology", "l": 20, "q": "Which coagulation factor becomes activated at the end of both the intrinsic and extrinsic pathways?", "o": ["A. Factor X.", "B. Factor II.", "C. Factor V.", "D. Factor VII.", "E. Factor XIII."], "a": "A" },
+{ "n": 8, "s": "Physiology", "l": 20, "q": "Erythropoietin (EPO) secretion is primarily stimulated by which of the following?", "o": ["A. Hyperoxia.", "B. Hypoxia.", "C. Hypercalcemia.", "D. Hyperglycemia.", "E. Increased plasma volume."], "a": "B" },
+{ "n": 9, "s": "Physiology", "l": 20, "q": "Which of the following is NOT directly stimulated by erythropoietin (EPO)?", "o": ["A. Erythrocyte production.", "B. Erythroid progenitor cell proliferation.", "C. Differentiation of erythroid precursors.", "D. Hemoglobin production.", "E. Survival of erythroid progenitor cells."], "a": "D" },
+
+{ "n": 10, "s": "Histology", "l": 20, "q": "Which organ contains epithelial reticular cells?", "o": ["A. Spleen.", "B. Lymph node.", "C. Bone marrow.", "D. Tonsil.", "E. Thymus."], "a": "E" },
+
+{ "n": 11, "s": "Immunology", "l": 20, "q": "Which of the following is a marker of hematopoietic stem cells?", "o": ["A. CD3.", "B. CD4.", "C. CD8.", "D. CD34.", "E. CD20."], "a": "D" },
+{ "n": 12, "s": "Immunology", "l": 20, "q": "Which of the following is NOT a hematopoietic growth factor?", "o": ["A. Erythropoietin.", "B. Granulocyte colony-stimulating factor (G-CSF).", "C. Granulocyte-macrophage colony-stimulating factor (GM-CSF).", "D. Thrombopoietin.", "E. Albumin."], "a": "E" },
+
+{ "n": 13, "s": "Pharmacology", "l": 20, "q": "Andexanet alfa is the specific antidote for which of the following drugs?", "o": ["A. Warfarin.", "B. Heparin.", "C. Dabigatran.", "D. Apixaban.", "E. Aspirin."], "a": "D" },
+{ "n": 14, "s": "Pharmacology", "l": 20, "q": "Tranexamic acid is commonly used for:", "o": ["A. Acute myocardial infarction.", "B. Postsurgical gastrointestinal bleeding.", "C. Pulmonary embolism.", "D. Deep vein thrombosis.", "E. Ischemic stroke."], "a": "B" },
+{ "n": 15, "s": "Pharmacology", "l": 20, "q": "What is the mechanism of action of clopidogrel?", "o": ["A. Its active metabolite inhibits cyclooxygenase-1 and thromboxane A2 synthesis.", "B. Its active metabolite activates antithrombin III and inhibits thrombin.", "C. Its active metabolite directly inhibits factor Xa and prevents clot formation.", "D. Its active metabolite binds to glycoprotein IIb/IIIa receptors and blocks fibrinogen binding.", "E. Its active metabolite binds to ADP receptors and acts as an antagonist."], "a": "E" },
+{ "n": 16, "s": "Pharmacology", "l": 20, "q": "Abciximab is classified as a:", "o": ["A. ADP receptor antagonist.", "B. GP IIb/IIIa receptor antagonist.", "C. Direct thrombin inhibitor.", "D. Vitamin K antagonist.", "E. Factor Xa inhibitor."], "a": "B" },
+{ "n": 17, "s": "Biochemistry", "l": 20, "q": "A 10-month-old white boy is being evaluated for weakness, pallor, hemorrhages under the fingernails, and bleeding gums. Radiographs indicate that bone near the growth plates shows reduced osteoid formation and grossly defective collagen structure. What would be the most effective treatment for this patient's condition?", "o": ["A. Oral vitamin A.", "B. Growth hormone therapy.", "C. Oral vitamin C.", "D. Oral iron supplementation.", "E. Elimination of dairy products from the diet."], "a": "C" },
+
+{ "n": 18, "s": "Microbiology", "l": 20, "q": "Yellow fever still exists in many tropical areas of the globe. Which one of the following is the best reason yellow fever still exists?", "o": ["A. Sewage disposal is inadequate in many areas.", "B. The virus has mutated, so the existing vaccine is no longer effective.", "C. Both humans and monkeys are reservoirs for yellow fever virus.", "D. The vaccine has been withdrawn because it was found to have unacceptable side effects.", "E. The people in developing countries cannot afford to take amantadine when they enter endemic areas."], "a": "C" },
+
+
+{ "n": 19, "s": "Pathology", "l": 20, "q": "A patient taking aspirin develops recurrent ecchymosis and purpuric skin lesions. What is the most likely underlying cause?", "o": ["A. Thrombocytopathy.", "B. Hemophilia A.", "C. Disseminated intravascular coagulation.", "D. Vitamin K deficiency.", "E. Factor V deficiency."], "a": "A" },
+{ "n": 20, "s": "Pathology", "l": 20, "q": "A patient with hepatosplenomegaly has Hb 8 g/dL, WBC 2 × 10⁹/L, and platelets 20 × 10⁹/L. Bone marrow is hypercellular with no blast cells. What is the most likely cause?", "o": ["A. Aplastic anemia.", "B. Acute leukemia.", "C. Myelodysplastic syndrome.", "D. Hypersplenism.", "E. Iron deficiency anemia."], "a": "D" },
+{ "n": 21, "s": "Pathology", "l": 20, "q": "An 8-month-old child is suspected of having hemophilia. What is the most appropriate next investigation?", "o": ["A. Complete blood count only.", "B. Prothrombin time (PT) only.", "C. D-dimer assay.", "D. Factor VIII and IX assays with aPTT.", "E. Bone marrow biopsy."], "a": "D" },
+{ "n": 22, "s": "Pathology", "l": 20, "q": "A woman presents with heavy menstrual bleeding and an aPTT of 80 seconds. Which of the following is NOT a cause?", "o": ["A. Hemophilia.", "B. von Willebrand disease.", "C. Factor XI deficiency.", "D. Aspirin therapy.", "E. Factor VIII deficiency."], "a": "D" },
+{ "n": 23, "s": "Pathology", "l": 20, "q": "A man has severe hemophilia. What is the probability that each of his daughters will be a carrier?", "o": ["A. 0%.", "B. 25%.", "C. 50%.", "D. 75%.", "E. 100%."], "a": "E" },
+{ "n": 24, "s": "Pathology", "l": 20, "q": "Which of the following does NOT predispose to acute leukemia?", "o": ["A. Myelodysplastic syndrome.", "B. Exposure to ionizing radiation.", "C. Secondary polycythemia.", "D. Previous chemotherapy.", "E. Down syndrome."], "a": "C" },
+{ "n": 25, "s": "Pathology", "l": 20, "q": "The t(9;22) chromosomal translocation is characteristic of which disease?", "o": ["A. Acute lymphoblastic leukemia.", "B. Chronic myeloid leukemia.", "C. Burkitt lymphoma.", "D. Acute promyelocytic leukemia.", "E. Multiple myeloma."], "a": "B" },
+{ "n": 26, "s": "Pathology", "l": 20, "q": "Which of the following is classified as a high-grade lymphoma?", "o": ["A. Follicular lymphoma.", "B. Marginal zone lymphoma.", "C. Small lymphocytic lymphoma.", "D. Burkitt lymphoma.", "E. Mantle cell lymphoma."], "a": "D" },
+{ "n": 27, "s": "Pathology", "l": 20, "q": "Bone marrow involvement in lymphoma corresponds to which stage?", "o": ["A. Stage I.", "B. Stage II.", "C. Stage III.", "D. Stage IV.", "E. Stage V."], "a": "D" },
+{ "n": 28, "s": "Pathology", "l": 20, "q": "The t(15;17) chromosomal translocation is characteristic of which subtype of acute myeloid leukemia?", "o": ["A. AML M0.", "B. AML M1.", "C. AML M3.", "D. AML M5.", "E. AML M7."], "a": "C" },
+{ "n": 29, "s": "Pathology", "l": 20, "q": "Polycythemia vera is most commonly associated with which genetic mutation?", "o": ["A. BCR-ABL fusion gene.", "B. TP53 mutation.", "C. JAK2 mutation.", "D. MYC translocation.", "E. FLT3 mutation."], "a": "C" },
+{ "n": 30, "s": "Pathology", "l": 20, "q": "Which of the following is a characteristic feature of aplastic anemia?", "o": ["A. Marked splenomegaly.", "B. Generalized lymphadenopathy.", "C. Hepatomegaly.", "D. No organomegaly.", "E. Bone marrow fibrosis."], "a": "D" },
+{ "n": 31, "s": "Pathology", "l": 20, "q": "Vitamin B12 deficiency may lead to which of the following?", "o": ["A. Depression.", "B. Hyperactivity.", "C. Mania.", "D. Parkinsonism.", "E. Migraine."], "a": "A" },
+
+
+
+
+  
+    ]
+};
+</script>
+<script src="../tools.js?v=3"></script>
+</body>
+</html>

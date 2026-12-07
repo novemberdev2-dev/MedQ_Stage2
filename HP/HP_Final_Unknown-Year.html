@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP_Final_Unknown-Year</title>
+    <link rel="stylesheet" href="../tools.css?v=1">
+</head>
+<body>
+
+<script>
+/* ---- Settings for THIS page only. Everything else lives in tools.js / tools.css ----
+   This page OWNS the questions of this year (all subjects together).
+   To make another year page: copy this file, change  subtitle  and  year,  and replace the questions.
+   Subject names, emoji and lecture names are read from the subject files below (they are NOT written here). */
+window.QUIZ_CONFIG = {
+    title:    "HP 🩸",
+    subtitle: "Final · Unknown Year",
+    note:     "",                       // optional note shown under the heading
+
+    // The year name. Subject pages show it in their year filter, so write it exactly the way you want it shown.
+    year: "Final _ Unknown Year",
+
+    // ONE subject only in this year? Remove the // before the next line and write the subject name.
+    // The filter icon then disappears, and  s  is not needed in the questions (the subjects list below is ignored).
+    // subject: "Anatomy 🦴",
+
+    // Subjects shown in the filter list (order = order in the list). Write the emoji after the name.
+    // A subject used by a question but NOT written here is still added automatically (without emoji).
+    subjects: [
+      
+  "Biochemistry 🧪",
+   "Bioethics ⚖️",
+   "Community Medicine 🏥",
+   "Genetics 🧬",
+ "Histology 🫁",
+ "Medicine 📘",
+"Microbiology 🦠",
+"Pathology 🔬",
+ "Pharmacology 💊",
+ "Physiology ⚡",
+ "Immunology 🛡️",
+ "Medical Education 📗",
+    ],
+
+    // Subject files: OPTIONAL. Only read (if they exist) for a subject's emoji and lecture names. Missing files are ignored.
+    subjectFiles: [
+
+  "HP_Biochemistry.html",
+  "HP_Bioethics.html",
+  "HP_Community Medicine.html",
+  "HP_Genetics.html",
+  "HP_Histology.html",
+  "HP_Medicine.html",
+  "HP_Microbiology.html",
+  "HP_Pathology.html",
+  "HP_Pharmacology.html",
+  "HP_Physiology.html",
+   "HP_Medical Education.html",
+  
+    ],
+
+    // Each question:  n = number (unique per subject inside THIS file) · s = subject name · l = lecture number
+    // A question that belongs to two years: copy it into both year files.
+    questions: [
+ 
+ { n: 1, s: "Pharmacology", l: 20, q: "A male patient with ischemic heart disease develops bleeding as an adverse effect of which medication?", o: ["A. Clopidogrel", "B. Aspirin", "C. Atorvastatin", "D. Verapamil", "E. Nitroglycerin"], a: "B" },
+{ n: 2, s: "Pharmacology", l: 20, q: "Which of the following is an ADP receptor blocker?", o: ["A. Clopidogrel", "B. Warfarin", "C. Aspirin", "D. Heparin", "E. Ticagrelor"], a: "A" },
+{ n: 3, s: "Pharmacology", l: 20, q: "Which anticoagulant facilitates the action of antithrombin III?", o: ["A. Dabigatran", "B. Warfarin", "C. Heparin", "D. Apixaban", "E. Rivaroxaban"], a: "C" },
+{ n: 4, s: "Pharmacology", l: 20, q: "Which of the following is a direct factor II (thrombin) inhibitor?", o: ["A. Rivaroxaban", "B. Bivalirudin", "C. Fondaparinux", "D. Heparin", "E. Warfarin"], a: "B" },
+{ n: 5, s: "Pharmacology", l: 20, q: "Which drug is considered a first-generation thrombolytic agent?", o: ["A. Alteplase", "B. Tenecteplase", "C. Reteplase", "D. Streptokinase", "E. Urokinase"], a: "D" },
+
+{ n: 6, s: "Histology", l: 20, q: "Reticular cells are characteristically found in which organ?", o: ["A. Spleen", "B. Lymph node", "C. Bone marrow", "D. Thymus", "E. Tonsil"], a: "D" },
+
+{ n: 7, s: "Physiology", l: 20, q: "Which statement regarding reticulocytes is true?", o: ["A. They are mature erythrocytes", "B. They normally constitute 0.2-2% of circulating RBCs", "C. They contain no RNA", "D. They are larger than leukocytes", "E. They are formed in the spleen"], a: "B" },
+{ n: 8, s: "Physiology", l: 20, q: "Which of the following is a plasma-derived protein?", o: ["A. Albumin", "B. Bradykinin", "C. Hemoglobin", "D. Myosin", "E. Ferritin"], a: "B" },
+{ n: 9, s: "Physiology", l: 20, q: "Which of the following is not considered a component of plasma?", o: ["A. Clotting factors", "B. Electrolytes", "C. Plasma proteins", "D. Formed elements", "E. Nutrients"], a: "D" },
+{ n: 10, s: "Physiology", l: 20, q: "Which statement regarding leukopenia is incorrect?", o: ["A. It refers to a decreased white blood cell count", "B. It may occur after chemotherapy", "C. It increases susceptibility to infection", "D. It is defined as a WBC count below 5000/µL", "E. Severe cases may require monitoring"], a: "D" },
+{ n: 11, s: "Physiology", l: 20, q: "Which organ never functions as a site of red blood cell formation?", o: ["A. Liver", "B. Spleen", "C. Bone marrow", "D. Yolk sac", "E. Lungs"], a: "E" },
+{ n: 12, s: "Physiology", l: 20, q: "Individuals with blood group AB possess which antibodies in their plasma?", o: ["A. Anti-A only", "B. Anti-B only", "C. Both anti-A and anti-B", "D. Neither anti-A nor anti-B", "E. Anti-Rh only"], a: "D" },
+{ n: 13, s: "Physiology", l: 20, q: "Which substance initiates the coagulation process through the extrinsic pathway?", o: ["A. Prothrombin", "B. Thromboplastin", "C. Fibrinogen", "D. Plasmin", "E. Antithrombin III"], a: "B" },
+{ n: 14, s: "Physiology", l: 20, q: "Which laboratory value is incorrectly matched with its normal range?", o: ["A. MCV", "B. Hematocrit", "C. MCH", "D. Hemoglobin", "E. MCHC"], a: "E" },
+{ n: 15, s: "Physiology", l: 20, q: "An Rh-negative mother and an Rh-positive father have a second child. What is the approximate risk of hemolytic disease of the newborn in the second child if sensitization occurred?", o: ["A. 0%", "B. At least 25%", "C. At least 50%", "D. At least 10%", "E. 100%"], a: "C" },
+{ n: 16, s: "Physiology", l: 20, q: "What is the effect of prostacyclin (PGI2) on platelets?", o: ["A. Decreases cAMP and stimulates aggregation", "B. Increases cAMP and inhibits platelet aggregation", "C. Activates thromboxane synthesis", "D. Stimulates platelet adhesion", "E. Activates factor Xa"], a: "B" },
+
+{ n: 17, s: "Pathology", l: 20, q: "Leukoerythroblastic blood picture with tear-drop cells is characteristic of which disease?", o: ["A. Aplastic anemia", "B. Myelofibrosis", "C. Iron deficiency anemia", "D. Thalassemia minor", "E. Polycythemia vera"], a: "B" },
+{ n: 18, s: "Pathology", l: 20, q: "Favism is a disease caused by:", o: ["A. Hereditary spherocytosis", "B. Autoimmune hemolytic anemia", "C. Iron deficiency anemia", "D. G6PD deficiency", "E. Sickle cell anemia"], a: "D" },
+{ n: 19, s: "Pathology", l: 20, q: "Blasts accounting for more than 30% of bone marrow cells are suggestive of which condition?", o: ["A. Chronic myeloid leukemia", "B. Acute leukemia", "C. Multiple myeloma", "D. Myelodysplastic syndrome", "E. Polycythemia vera"], a: "B" },
+{ n: 20, s: "Pathology", l: 20, q: "Prolongation of prothrombin time (PT) is commonly seen in which condition?", o: ["A. Hemophilia A", "B. Von Willebrand disease", "C. Liver disease", "D. Immune thrombocytopenic purpura", "E. Polycythemia vera"], a: "C" },
+{ n: 21, s: "Pathology", l: 20, q: "Which statement regarding Hemoglobin H disease is incorrect?", o: ["A. It is a form of alpha-thalassemia", "B. It results from deletion of three alpha-globin genes", "C. It may cause hemolytic anemia", "D. It is transfusion dependent in most patients", "E. It may present with splenomegaly"], a: "D" },
+{ n: 22, s: "Pathology", l: 20, q: "A patient with pancytopenia and a hypocellular bone marrow most likely has which condition?", o: ["A. Acute leukemia", "B. Myelofibrosis", "C. Aplastic anemia", "D. Multiple myeloma", "E. Megaloblastic anemia"], a: "C" },
+{ n: 23, s: "Pathology", l: 20, q: "Which of the following findings is not typically associated with aplastic anemia?", o: ["A. Pancytopenia", "B. Hypocellular bone marrow", "C. Fatigue", "D. Recurrent infections", "E. Jaundice"], a: "E" },
+{ n: 24, s: "Pathology", l: 20, q: "A female patient presents with recurrent epistaxis and prolonged bleeding. Which feature would be least useful to assess in this patient?", o: ["A. Family history of bleeding disorders", "B. Platelet count", "C. Bleeding time", "D. Hemarthrosis", "E. Coagulation profile"], a: "D" },
+{ n: 25, s: "Pathology", l: 20, q: "A patient has normal blood cell counts but prolonged bleeding time. What is the next most appropriate investigation?", o: ["A. Bone marrow biopsy", "B. Platelet function assay", "C. Serum ferritin", "D. Direct Coombs test", "E. Hemoglobin electrophoresis"], a: "B" },
+{ n: 26, s: "Pathology", l: 20, q: "G6PD deficiency tends to produce more severe clinical manifestations in which group?", o: ["A. Adults", "B. Elderly patients", "C. Adolescents", "D. Neonates and children", "E. Pregnant women"], a: "D" },
+{ n: 27, s: "Pathology", l: 20, q: "Deficiency of folate during pregnancy increases the risk of which congenital anomaly?", o: ["A. Cleft palate", "B. Spina bifida", "C. Tetralogy of Fallot", "D. Omphalocele", "E. Hypospadias"], a: "B" },
+
+{ n: 28, s: "Microbiology", l: 20, q: "Which test is commonly used to differentiate infectious mononucleosis caused by EBV from CMV infection?", o: ["A. Monospot test", "B. Widal test", "C. Coombs test", "D. VDRL test", "E. Weil-Felix test"], a: "A" },
+{ n: 29, s: "Microbiology", l: 20, q: "Which organism characteristically produces hydrogen sulfide (H₂S)?", o: ["A. Shigella dysenteriae", "B. Escherichia coli", "C. Salmonella typhi", "D. Vibrio cholerae", "E. Neisseria gonorrhoeae"], a: "C" },
+{ n: 30, s: "Microbiology", l: 20, q: "Consumption of unpasteurized milk is commonly associated with infection by which organism?", o: ["A. Brucella melitensis", "B. Listeria monocytogenes", "C. Salmonella enteritidis", "D. Campylobacter jejuni", "E. Yersinia enterocolitica"], a: "A" },
+{ n: 31, s: "Microbiology", l: 20, q: "In the life cycle of malaria, sexual reproduction of the parasite occurs in which location?", o: ["A. Human liver", "B. Human red blood cells", "C. Mosquito gastrointestinal tract", "D. Human spleen", "E. Bone marrow"], a: "C" },
+
+
+{ n: 32, s: "Pathology", l: 20, q: "Which statement regarding Fanconi anemia is incorrect?", o: ["A. It is associated with bone marrow failure", "B. It may present with pancytopenia", "C. It increases the risk of malignancy", "D. It is an acquired disorder", "E. It may be associated with congenital abnormalities"], a: "D" },
+{ n: 33, s: "Pathology", l: 20, q: "Which statement regarding chronic myeloid leukemia (CML) is correct?", o: ["A. It is associated with the Philadelphia chromosome", "B. It is characterized by pancytopenia", "C. It lacks splenomegaly", "D. It is unrelated to BCR-ABL", "E. It commonly presents with lymphadenopathy only"], a: "A" },
+{ n: 34, s: "Pathology", l: 20, q: "Multiple myeloma is a tumor characterized by the neoplastic proliferation of which of the following cells?", o: ["A. Megakaryocytes", "B. T lymphocytes", "C. B lymphocytes", "D. Granulocytes", "E. Plasma cells"], a: "E" },
+
+
+    ]
+};
+</script>
+<script src="../tools.js?v=3"></script>
+</body>
+</html>

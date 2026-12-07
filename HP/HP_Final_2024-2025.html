@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP_Final_2024-2025</title>
+    <link rel="stylesheet" href="../tools.css?v=1">
+</head>
+<body>
+
+<script>
+/* ---- Settings for THIS page only. Everything else lives in tools.js / tools.css ----
+   This page OWNS the questions of this year (all subjects together).
+   To make another year page: copy this file, change  subtitle  and  year,  and replace the questions.
+   Subject names, emoji and lecture names are read from the subject files below (they are NOT written here). */
+window.QUIZ_CONFIG = {
+    title:    "HP 🩸",
+    subtitle: "Final · 2024-2025",
+    note:     "",                       // optional note shown under the heading
+
+    // The year name. Subject pages show it in their year filter, so write it exactly the way you want it shown.
+    year: "Final _ 2024-2025",
+
+    // ONE subject only in this year? Remove the // before the next line and write the subject name.
+    // The filter icon then disappears, and  s  is not needed in the questions (the subjects list below is ignored).
+    // subject: "Anatomy 🦴",
+
+    // Subjects shown in the filter list (order = order in the list). Write the emoji after the name.
+    // A subject used by a question but NOT written here is still added automatically (without emoji).
+    subjects: [
+      
+  "Biochemistry 🧪",
+   "Bioethics ⚖️",
+   "Community Medicine 🏥",
+   "Genetics 🧬",
+ "Histology 🫁",
+ "Medicine 📘",
+"Microbiology 🦠",
+"Pathology 🔬",
+ "Pharmacology 💊",
+ "Physiology ⚡",
+ "Immunology 🛡️",
+ "Medical Education 📗",
+    ],
+
+    // Subject files: OPTIONAL. Only read (if they exist) for a subject's emoji and lecture names. Missing files are ignored.
+    subjectFiles: [
+
+  "HP_Biochemistry.html",
+  "HP_Bioethics.html",
+  "HP_Community Medicine.html",
+  "HP_Genetics.html",
+  "HP_Histology.html",
+  "HP_Medicine.html",
+  "HP_Microbiology.html",
+  "HP_Pathology.html",
+  "HP_Pharmacology.html",
+  "HP_Physiology.html",
+   "HP_Medical Education.html",
+  
+    ],
+
+    // Each question:  n = number (unique per subject inside THIS file) · s = subject name · l = lecture number
+    // A question that belongs to two years: copy it into both year files.
+    questions: [
+ 
+
+   { n: 1, s: "Microbiology", l: 20, q: "Long-term carriage and shedding is most likely to occur after gastrointestinal infection with which of the following species?", o: ["A. E. coli O157:H7", "B. Shigella dysenteriae", "C. Vibrio cholerae", "D. Campylobacter jejuni", "E. Salmonella typhi"], a: "E" },
+  { n: 2, s: "Microbiology", l: 20, q: "Which of the following enzymes activates plasminogen to form plasmin, which dissolves fibrin in clots, thrombi, and emboli?", o: ["A. Streptokinase", "B. Urokinase", "C. Tissue plasminogen activator", "D. Coagulase", "E. Collagenase"], a: "A" },
+  
+  { n: 3, s: "Pathology", l: 20, q: "Which one of the following is NOT a characteristic of Beta thalassemia Major?", o: ["A. Severe anemia", "B. Hepatosplenomegaly", "C. Raised Hb A2", "D. Target cells on peripheral smear", "E. Extramedullary hematopoiesis"], a: "C" },
+  { n: 4, s: "Pathology", l: 20, q: "Which one of the following is a characteristic finding in Myelofibrosis?", o: ["A. Smudge cells", "B. Tear drop cells", "C. Schistocytes", "D. Sickle cells", "E. Target cells"], a: "B" },
+  { n: 5, s: "Pathology", l: 20, q: "A patient presents with increased blast cells (33%) in the peripheral blood and/or bone marrow, a hypercellular bone marrow, and cells positive for CD13 and CD133. Based on these findings, which of the following is the most likely diagnosis?", o: ["A. Acute Lymphoblastic Leukemia", "B. Chronic Myeloid Leukemia", "C. Acute Myeloid Leukemia", "D. Chronic Lymphocytic Leukemia", "E. Multiple Myeloma"], a: "C" },
+  { n: 6, s: "Pathology", l: 20, q: "Imbalance production between alpha and beta globin chains in beta thalassemia primarily results in?", o: ["A. Accumulation of beta globin chains in erythroid precursors.", "B. Accumulation of alpha globin chains in erythroid precursors.", "C. Increased production of gamma globin chains.", "D. Decreased iron absorption.", "E. Increased HbF levels."], a: "B" },
+  { n: 7, s: "Pathology", l: 20, q: "Patient with pallor and jaundice and moderate splenomegaly. His mother had similar problem and had splenectomy but his father didnt have it. The CBC of the patient indicated anemia. What is the most likely diagnosis?", o: ["A. Hereditary Spherocytosis", "B. Beta thalassemia major", "C. Sickle cell anemia", "D. G6PD deficiency", "E. Beta thalassemia minor"], a: "A" },
+  { n: 8, s: "Pathology", l: 20, q: "Which of the following laboratory findings is characteristic of Iron Deficiency Anemia (IDA)?", o: ["A. High ferritin with decreased TIBC", "B. Normal ferritin with normal TIBC", "C. Low ferritin with increased TIBC", "D. High serum iron with low transferrin", "E. Normal ferritin with increased TIBC"], a: "C" },
+   {
+    n: 9, s: "Pathology", l: 20,
+    q: "A 29-year-old woman presents with severe thrombocytopenia (&lt;80,000/µL). For each of the following cases, identify the most likely diagnosis.",
+    o: [""],
+    cases: [
+      { text: "CASE 1: &nbsp; WBC: Low &nbsp; Hb: Low &nbsp; MCV: Normal &nbsp; MCH: Normal <br> A bone marrow biopsy reveals markedly increased adipocytes and reduced overall cellularity. No abnormal cells in blood film. No organomegaly.", o: [""], a: "Aplastic anemia." },
+      { text: "CASE 2: &nbsp; WBC: low &nbsp; Hb: Normal &nbsp; MCV & MCH: Normal <br> Normocellular BM with increased number of megakaryocytes.", o: [""], a: "Immune Thrombocytopenic Purpura (ITP)." },
+      { text: "CASE 3: &nbsp; WBC: Low &nbsp; Hb: Low &nbsp; MCV: High &nbsp; MCH: Normal <br> Hypercellular bone marrow with low reticulocytes, hypersegmented neutrophils.", o: [""], a: "Megaloblastic anemia." }
+    ]
+  },
+  
+  { n: 10, s: "Biochemistry", l: 20, q: "Which of the following is correct regarding vitamin B12?", o: ["A. Is a cofactor for enzymes involved in heme syntheis.", "B. It is not synthesized by body.", "C. Only found in plants.", "D. Is a cofactor for methionine synthase.", "E. A & D are correct."], a: "E" },
+  
+  { n: 11, s: "Pharmacology", l: 20, q: "___________ is the antidote for warfarin overdose.", o: ["A. Protamine sulfate", "B. Naloxone", "C. Flumazenil", "D. Vitamin K", "E. Acetylcysteine"], a: "D" },
+  { n: 12, s: "Pharmacology", l: 20, q: "Activates plasminogen to plasmin:", o: ["A. Heparin", "B. Warfarin", "C. Altaptalase", "D. Clopidogrel", "E. Aspirin"], a: "C" },
+  { n: 13, s: "Pharmacology", l: 20, q: "Which of the following NSAIDs is commonly used for stroke prevention in individuals over 40 years old?", o: ["A. Ibuprofen", "B. Naproxen", "C. Aspirin", "D. Celecoxib", "E. Diclofenac"], a: "C" },
+  { n: 14, s: "Pharmacology", l: 20, q: "Which drug is co-administered with NSAIDs to reduce the risk of gastric bleeding?", o: ["A. Omeprazole", "B. Misoprostol", "C. Ranitidine", "D. Sucralfate", "E. Bismuth subsalicylate"], a: "B" },
+  { n: 15, s: "Pharmacology", l: 20, q: "Which drug inhibits glycoprotein IIb/IIIa receptors on platelets?", o: ["A. Aspirin", "B. Clopidogrel", "C. Prasugrel ", "D. Ticagrelor", "E. Abciximab"], a: "E" },
+  
+  { n: 16, s: "Physiology", l: 20, q: "How is most of the oxygen in the blood transported?", o: ["A. Dissolved in plasma.", "B. Bound to hemoglobin within red blood cells.", "C. As bicarbonate ions.", "D. Bound to plasma proteins.", "E. Bound to myoglobin."], a: "B" },
+  { n: 17, s: "Physiology", l: 20, q: "Which condition results from a severe buildup of bilirubin in the brain, leading to brain damage in infants?", o: ["A. Hydrocephalus", "B. Meningitis ", "C. Encephalopathy", "D. Kernicterus", "E. Cerebral palsy"], a: "D" },
+  { n: 18, s: "Physiology", l: 20, q: "Which severe complication, occurring in a newborn when the baby's organs are unable to handle anemia, is characterized by a large buildup of fluid in the baby's tissues and organs, leading to potential heart failure?", o: ["A. Hydropis fetalis", "B. Jaundice", "C. Polycythemia", "D. Sepsis", "E. Kernicterus "], a: "A" },
+  { n: 19, s: "Physiology", l: 20, q: "The condition that RH- replace RH+ is called:", o: ["A. Hemolytic disease of the newborn", "B. Hemodialysis", "C. Erythroblastosis fetalis", "D. Plasmapheresis", "E. Blood transfusion"], a: "E" },
+  { n: 20, s: "Physiology", l: 20, q: "Which of the following is a physiological cause of an increased red blood cell (RBC) count?", o: ["A. Anemia", "B. Renal failure", "C. Hemorrhage", "D. High altitude", "E. Overhydration"], a: "D" },
+  { n: 21, s: "Physiology", l: 20, q: "Which of the following adhesion molecules are displayed by endothelial cells in response to injury and inflammation?", o: ["A. Integrins", "B. Cadherins", "C. Selectin", "D. Immunoglobulins", "E. Fibronectins"], a: "C" },
+  { n: 22, s: "Physiology", l: 20, q: "During blood transfusion between RH+ to RH-, which of the following occurs?", o: ["A. Antibody from recipient plasma bind to antigen of donor.", "B. Antigen from recipient bind to antibody of donor.", "C. Macrophages destroy recipient RBCs.", "D. No reaction occurs.", "E. T-cells attack donor RBCs."], a: "A" },
+  
+  { n: 23, s: "Medical Education", l: 20, q: "Dignity lies in:", o: ["A. Wealth and status", "B. inherent right to be respected", "C. Physical appearance", "D. Academic achievements", "E. Political power"], a: "B" },
+  
+  { n: 24, s: "Histology", l: 20, q: "Is primarily composed of reticular epithelial cells:", o: ["A. Lymph node", "B. Spleen", "C. Thymus", "D. Tonsil", "E. Bone marrow"], a: "C" },
+  
+  { n: 25, s: "Genetics", l: 20, q: "Which of the following is TRUE?", o: ["A. G6PD deficiency is caused by mutation of the G6PD gene.", "B. Down syndrome is caused by a single gene mutation.", "C. Cystic fibrosis is X-linked.", "D. Turner syndrome affects males.", "E. Sickle cell anemia is X-linked recessive."], a: "A" },
+  { n: 26, s: "Genetics", l: 20, q: "Which of the following is correct regarding Fanconi Anemia?", o: ["A. Primarily affects the lungs. ", "B. Causes excessive red blood cell production.", "C. It is an X-linked dominant disorder.", "D. Defect in DNA repair mechanism.", "E. Increased risk of type 2 diabetes."], a: "D" },
+  { n: 27, s: "Genetics", l: 20, q: "Which of the following is wrong regarding Fanconi Anemia?", o: ["A. It causes bone marrow failure.", "B. It increases the risk of cancer.", "C. It can lead to leukemia.", "D. It is characterized by physical abnormalities.", "E. It is inherited in an autosomal dominant pattern."], a: "E" },
+  { n: 28, s: "Genetics", l: 20, q: "Glucose-6-phosphate dehydrogenase (G6PD) deficiency is inherited in which of the following patterns?", o: ["A. Autosomal dominant", "B. X-linked recessive", "C. Autosomal recessive", "D. Mitochondrial inheritance", "E. X-linked dominant"], a: "B" },
+
+  { n: 29, s: "Medicine", l: 20, q: "A female patient has an activated partial thromboplastin time (aPTT) of 80 seconds. All of the following can cause a prolonged aPTT EXCEPT", o: ["A. Von Willebrand disease", "B. Liver disease", "C. Vitamin K defeciency", "D. Aspirin", "E. Hemophilia A"], a: "D" },
+
+
+  
+    ]
+};
+</script>
+<script src="../tools.js?v=3"></script>
+</body>
+</html>
