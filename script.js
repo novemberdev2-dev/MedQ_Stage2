@@ -389,7 +389,7 @@ const ALL_SECTIONS = [
 
  { title: '2024-2025 Year Exam',     links: [
         { label: 'End-Block _ Theory', badge: '22 MCQs',  href: 'HP/HP_End-Block_2024-2025.html' },
-        { label: 'End-Block _ Practice', badge: '12 Qs',  href: 'HP_End-Block_Practice_2024-2025.html' },
+        { label: 'End-Block _ Practice', badge: '12 Qs',  href: 'HP/HP_End-Block_Practice_2024-2025.html' },
         { label: 'Final', badge: '29 MCQs',  href: 'HP/HP_Final_2024-2025.html' },
 
 
@@ -398,7 +398,7 @@ const ALL_SECTIONS = [
 
      { title: '2025-2026 Year Exam',     links: [
       { label: 'End-Block _ Theory', badge: '27 MCQs',  href: 'HP/HP_End-Block_2025-2026.html' },
-      { label: 'End-Block _ Practice', badge: '12 Qs',  href: 'HP_End-Block_Practice_2025-2026.html' },
+      { label: 'End-Block _ Practice', badge: '12 Qs',  href: 'HP/HP_End-Block_Practice_2025-2026.html' },
       { label: 'Final', badge: '31 MCQs',  href: 'HP/HP_Final_2025-2026.html' }
     
     ] },
@@ -639,13 +639,13 @@ msd: [
 
   { title: 'Pathology 🔬', links: [
       { label: 'Theory',   badge: '204 MCQs', href: 'HP/HP_Pathology.html' },
-      { label: 'Practice', badge: '0 Qs', href: 'HP/HP_Pathology_Practice.html' }
+      { label: 'Practice', badge: '13 Qs', href: 'HP/HP_Pathology_Practice.html' }
     ] },
 
     
      { title: 'Physiology ⚡', links: [
       { label: 'Theory',   badge: '78 MCQs', href: 'HP/HP_Physiology.html' },
-      { label: 'Practice', badge: '0 Qs', href: 'HP/HP_Physiology_Practice.html' }
+      { label: 'Practice', badge: '6 Qs', href: 'HP/HP_Physiology_Practice.html' }
     ] },
     
      { title: 'Pharmacology 💊', links: [
@@ -659,19 +659,19 @@ msd: [
 
      { title: 'Microbiology 🦠', links: [
       { label: 'Theory',   badge: '27 MCQs', href: 'HP/HP_Microbiology.html' },
-      { label: 'Practice', badge: '0 Qs', href: 'HP/HP_Microbiology_Practice.html' }
+      { label: 'Practice', badge: '6 Qs', href: 'HP/HP_Microbiology_Practice.html' }
     ] },
 
 
      { title: 'Histology 🫁', links: [
       { label: 'Theory',   badge: '16 MCQs', href: 'HP/HP_Histology.html' },
-      { label: 'Practice', badge: '0 Qs', href: 'HP/HP_Histology_Practice.html' }
+      
     ] },
 
   
      { title: 'Medicine 📘', links: [
       { label: 'Theory',   badge: '15 MCQs', href: 'HP/HP_Medicine.html' },
-      { label: 'Practice', badge: '0 Qs', href: 'HP/HP_Medicine_Practice.html' }
+      { label: 'Practice', badge: '1 Q', href: 'HP/HP_Medicine_Practice.html' }
 
     ] },
     { title: 'Biochemistry 🧪', links: [
