@@ -665,7 +665,7 @@ msd: [
     
      { title: 'Medicine 📘', links: [
       { label: 'Theory',   badge: '15 MCQs', href: 'HP/HP_Medicine.html' },
-      { label: 'Practice', badge: '1 Qs', href: 'HP/HP_Medicine_Practice.html' }
+      { label: 'Practice', badge: '3 Qs', href: 'HP/HP_Medicine_Practice.html' }
 
     ] },
 
