@@ -639,7 +639,7 @@ msd: [
 
   { title: 'Pathology 🔬', links: [
       { label: 'Theory',   badge: '204 MCQs', href: 'HP/HP_Pathology.html' },
-      { label: 'Practice', badge: '13 Qs', href: 'HP/HP_Pathology_Practice.html' }
+      { label: 'Practice', badge: '12 Qs', href: 'HP/HP_Pathology_Practice.html' }
     ] },
 
     
@@ -665,7 +665,7 @@ msd: [
     
      { title: 'Medicine 📘', links: [
       { label: 'Theory',   badge: '15 MCQs', href: 'HP/HP_Medicine.html' },
-      { label: 'Practice', badge: '1 Q', href: 'HP/HP_Medicine_Practice.html' }
+      { label: 'Practice', badge: '2 Qs', href: 'HP/HP_Medicine_Practice.html' }
 
     ] },
 
