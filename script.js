@@ -377,9 +377,9 @@ const ALL_SECTIONS = [
         { label: 'Final', badge: '46 MCQs', href: 'HP/HP_Final_2022-2023.html' },
 
      ]},
-     
+    
       { title: '2023-2024 Year Exam',   links: [
-
+        { label: 'End-Block _ Practice', badge: '14 Qs',  href: 'HP/HP_End-Block_Practice_2023-2024.html' },
         { label: 'Final', badge: '31 MCQs', href: 'HP/HP_Final_2023-2024.html' },
         { label: 'Final or End-Block', badge: '11 MCQs', href: 'HP/HP_Final-or-End-Block_2023-2024.html' },
 
