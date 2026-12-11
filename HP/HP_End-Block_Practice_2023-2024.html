@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP_End-Block_Practice_2023-2024</title>
+    <link rel="stylesheet" href="../tools.css?v=2">
+</head>
+<body>
+
+<script>
+/* ---- Settings for THIS page only. Everything else lives in tools.js / tools.css ----
+   PRACTICAL year page: it owns the practical questions of this year (all subjects together).
+   Subject pages (e.g. IBS_Pharmacology.html) list this file in their  yearFiles  and show these
+   questions together with the theory questions, with the same filters.
+
+   Question shapes (n = number, s = subject, l = lecture number: optional here):
+     branch (case + A / B)  { n, s, case: "...", parts: [ { q, a }, { q, a } ], img: "..." }
+     image MCQ              { n, s, q, o: ["...", "..."], a: "C", img: "..." }
+     plain question/answer  { n, s, q, a }
+   "img" can also be a list ["a.png", "b.png"] (shown as A and B). Optional: imgNote, imgStyle, note, repeat.
+   An MCQ answer can be a letter ("C"), "Answer: C", or the text of the option. */
+window.QUIZ_CONFIG = {
+    title:    "HP 🩸",
+    subtitle: "End-Block ·  Practice · 2023-2024",
+    note:     "",
+
+    year: "End-Block ·  Practice · 2023-2024",   // name shown in the subject pages' year filter
+    practical: true,                           // every question in this file is a practical question
+
+    subjects: [
+
+    "Medicine 📘",
+    "Microbiology 🦠",
+    "Pathology 🔬",
+    "Physiology ⚡",
+],
+    
+ 
+
+    subjectFiles: [
+     
+      "HP_Microbiology_Practice.html",
+      "HP_Medicine_Practice.html",
+      "HP_Physiology_Practice.html",
+      "HP_Pathology_Practice.html",
+    ],
+
+    questions: [
+    {
+    n: 1, s: "Physiology", l: "20",
+    parts: [
+        { q: "This method is used to estimate ...........", a: "PCV." },
+        { q: "The normal range for adult female is .............", a: "37-47%." }
+    ],
+    img: "../Stage2_Images/HP_EB_2023-2024/HP_EB_2023-2024_001.jpg"
+  },
+  {
+    n: 2, s: "Physiology", l: "20",
+    parts: [
+        { q: "Identify the white blood cell.", a: "Eosinophil." },
+        { q: "It's mainly involved in ............ infections.", a: "Parasitic." }
+    ],
+    img: "../Stage2_Images/HP_EB_2023-2024/HP_EB_2023-2024_002.jpg"
+  },
+  {
+    n: 3, s: "Physiology", l: "20",
+    parts: [
+        { q: "........... is used to estimate the value of each type of WBC.", a: "Automated counters (Coulter Counter)." },
+        { q: "The method shown below is used to estimate ............", a: "Clotting time." }
+    ],
+    img: "../Stage2_Images/HP_EB_2024-2025/HP_EB_2024-2025_003.png"
+  },
+  {
+    n: 4, s: "Microbiology", l: "20",
+    case: "The microscopic image shows macrophages infected by parasitic pathogens.",
+    parts: [
+        { q: "What is the name of the species.", a: "Leishmania donovani." },
+        { q: "What stage are they.", a: "Amastigotes (Leishman bodies LD)." }
+    ],
+    img: "../Stage2_Images/HP_EB_2023-2024/HP_EB_2023-2024_004.jpg"
+  },
+  {
+    n: 5, s: "Microbiology", l: "20",
+    parts: [
+        { q: "Identify the species of the parasite.", a: "Plasmodium vivax." },
+        { q: "Identify the stage of the parasite.", a: "Early trophozoite (ring form)." }
+    ],
+    img: "../Stage2_Images/HP_EB_2023-2024/HP_EB_2023-2024_005.jpg"
+  },
+  {
+    n: 6, s: "Pathology", l: "20",
+    parts: [
+        { q: "What is your diagnosis of this blood film.", a: "Chronic myeloid leukemia." },
+        { q: "Mention two confirming diagnosis tests.", a: "By FISH or PCR of blood or bone marrow aspirate." }
+    ],
+    img: "../Stage2_Images/HP_EB_2023-2024/HP_EB_2023-2024_006.jpg"
+  },
+  {
+    n: 7, s: "Pathology", l: "20",
+    parts: [
+        { q: "Describe what you see on this blood film.", a: "Leukoerythroblastic cells and tear drop RBCs." },
+        { q: "What is the possible diagnosis.", a: "Myelofibrosis." }
+    ],
+    img: "../Stage2_Images/HP_EB_2023-2024/HP_EB_2023-2024_007.jpg"
+  },
+  {
+    n: 8, s: "Medicine", l: "20",
+    case: "16 years old lady presents with the following picture, what's the most likely cause of the condition?",
+    o: ["Anemia of chronic disease.", "Heavy menstruation.", "GIT bleeding.", "Folate deficiency.", "Bone marrow aplasia."],
+    a: "Answer: B",
+    img: "../Stage2_Images/HP_EB_2023-2024/HP_EB_2023-2024_008.jpg"
+  },
+  {
+    n: 9, s: "Pathology", l: "20",
+    case: "A case presented with increased WBC level, the blood film is shown below.",
+    parts: [
+        { q: "Describe what are these cells, what is your diagnosis.", a: "Blast cells, Acute leukemia." },
+        { q: "What is the genetic problem?", a: "Translocation between chromosome 15 and 17." }
+    ],
+    img: "../Stage2_Images/HP_EB_2023-2024/HP_EB_2023-2024_009.jpg"
+  },
+  {
+    n: 10, s: "Pathology", l: "20",
+    parts: [
+        { q: "Describe the blood cells.", a: "Microspherocytes and polychromasia." },
+        { q: "What is the possible diagnosis.", a: "Hemolytic anemia (inherited spherocytosis)." }
+    ],
+    img: "../Stage2_Images/HP_EB_2023-2024/HP_EB_2023-2024_010.jpg"
+  },
+  {
+    n: 11, s: "Pathology", l: "20",
+    case: "A case presented with elevated WBC level, the blood film is shown below.",
+    parts: [
+        { q: "Describe these cells.", a: "Abnormal lymphocytes with smudged (smear)." },
+        { q: "What is your diagnosis.", a: "Chronic lymphocytic leukemia." }
+    ],
+    img: "../Stage2_Images/HP_EB_2023-2024/HP_EB_2023-2024_011.jpg"
+  },
+  {
+    n: 12, s: "Pathology", l: "20",
+    parts: [
+        { q: "Identify the pointed cell.", a: "Reed-Sternberg cells." },
+        { q: "What is this condition called.", a: "Mix cellularity lymphoma." }
+    ],
+    img: "../Stage2_Images/HP_EB_2023-2024/HP_EB_2023-2024_012.jpg"
+  },
+  {
+    n: 13, s: "Pathology", l: "20",
+    case: "A case presented with decreased WBC, RBC, and Hb levels.",
+    parts: [
+        { q: "Describe your findings about this CBC report.", a: "Pancytopenia and reduced hemoglobin level." },
+        { q: "Mention two causes for this condition.", a: "Aplastic anemia and systemic lupus erythematous." }
+    ]
+  },
+  {
+    n: 14, s: "Pathology", l: "20",
+    case: "Write the diagnosis of each condition.",
+    parts: [
+        { q: "Low MCH and MCV, reduced Hb level, electrophoresis shows high Hb A2 level.", a: "Beta thalassemia minor." },
+        { q: "Low MCH and MCV, reduced Hb level, electrophoresis shows high Hb F level.", a: "Beta thalassemia major." }
+    ]
+  }
+
+
+    ]
+};
+</script>
+<script src="../tools.js?v=4"></script>
+</body>
+</html>
