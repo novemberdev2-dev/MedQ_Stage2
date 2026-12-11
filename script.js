@@ -639,13 +639,13 @@ msd: [
 
   { title: 'Pathology 🔬', links: [
       { label: 'Theory',   badge: '204 MCQs', href: 'HP/HP_Pathology.html' },
-      { label: 'Practice', badge: '12 Qs', href: 'HP/HP_Pathology_Practice.html' }
+      { label: 'Practice', badge: '20 Qs', href: 'HP/HP_Pathology_Practice.html' }
     ] },
 
     
      { title: 'Physiology ⚡', links: [
       { label: 'Theory',   badge: '78 MCQs', href: 'HP/HP_Physiology.html' },
-      { label: 'Practice', badge: '6 Qs', href: 'HP/HP_Physiology_Practice.html' }
+      { label: 'Practice', badge: '9 Qs', href: 'HP/HP_Physiology_Practice.html' }
     ] },
     
      { title: 'Pharmacology 💊', links: [
@@ -659,13 +659,13 @@ msd: [
 
      { title: 'Microbiology 🦠', links: [
       { label: 'Theory',   badge: '27 MCQs', href: 'HP/HP_Microbiology.html' },
-      { label: 'Practice', badge: '4 Qs', href: 'HP/HP_Microbiology_Practice.html' }
+      { label: 'Practice', badge: '6 Qs', href: 'HP/HP_Microbiology_Practice.html' }
     ] },
 
     
      { title: 'Medicine 📘', links: [
       { label: 'Theory',   badge: '15 MCQs', href: 'HP/HP_Medicine.html' },
-      { label: 'Practice', badge: '2 Qs', href: 'HP/HP_Medicine_Practice.html' }
+      { label: 'Practice', badge: '1 Qs', href: 'HP/HP_Medicine_Practice.html' }
 
     ] },
 
