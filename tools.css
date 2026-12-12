@@ -1528,3 +1528,25 @@
 .scroll-jump-btn.show { opacity: 1; transform: scale(1); pointer-events: auto; }
 .scroll-jump-btn svg { width: 22px; height: 22px; display: block; pointer-events: none; transition: transform 0.25s ease; }
 .scroll-jump-btn.up svg { transform: rotate(180deg); }
+
+/* ===== "Copied" box shown after //copyall ===== */
+.copy-toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 100001;
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: 1px solid var(--input-border);
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 12px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.copy-toast.show { opacity: 1; transform: translate(-50%, 0); }
