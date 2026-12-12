@@ -308,7 +308,10 @@ const ALL_SECTIONS = [
     key: 'msd',
     cards: [
      
-     
+       { title: 'Unknown Year Exam',     links: [
+      { label: 'Final', badge: '107 MCQs',  href: 'MSD/MSD_Final_Unknown-Year.html' },
+    
+    ] },
 
       { title: '2021-2022 Year Exam',   links: [
         { label: 'Final _ 1st Term', badge: '38 MCQs', href: 'MSD/MSD_Final_2021-2022.html' },
@@ -347,11 +350,16 @@ const ALL_SECTIONS = [
       
     
     ] },
-
-     { title: 'Unknown Year Exam',     links: [
-      { label: 'Final', badge: '107 MCQs',  href: 'MSD/MSD_Final_Unknown-Year.html' },
+      
+     { title: '2026-2027 Year Exam',     links: [
+      { label: 'End-Block _ Theory', badge: '20 MCQs',  href: 'MSD/MSD_End-Block_2026-2027.html' },
+      { label: 'End-Block _ Practice', badge: '0 Qs',  href: 'MSD/MSD_End-Block_Practice_2026-2027.html' },
+     
+      
     
     ] },
+
+   
     ]
   },
 
