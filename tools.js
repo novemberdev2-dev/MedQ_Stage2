@@ -529,21 +529,21 @@ function copyTextToClipboard(text, btn) {
     }
 }
 
-function copyQuestion(btn) {
-    const block = btn.closest('.q-block');
+function questionCopyText(block) {
     const qTextEl = block.querySelector('.q-text');
     const optEls = block.querySelectorAll(':scope > .opts li');
     const qText = (qTextEl.dataset.original || qTextEl.textContent).trim();
     const opts = Array.from(optEls)
         .map(li => (li.dataset.original || li.textContent).trim())
         .filter(Boolean);
-    const fullText = opts.length ? `${qText}\n${opts.join('\n')}` : qText;
-    copyTextToClipboard(fullText, btn);
+    return opts.length ? `${qText}\n${opts.join('\n')}` : qText;
 }
 
+function copyQuestion(btn) {
+    copyTextToClipboard(questionCopyText(btn.closest('.q-block')), btn);
+}
 
-function copyCase(btn) {
-    const qBlock = btn.closest('.q-block');
+function caseCopyText(qBlock) {
     const stemEl = qBlock.querySelector('.q-text');
     const stemText = (stemEl.dataset.original || stemEl.textContent).trim();
 
@@ -557,8 +557,11 @@ function copyCase(btn) {
         return caseOpts.length ? `${caseText}\n${caseOpts.join('\n')}` : caseText;
     }).join('\n\n');
 
-    const fullText = `${stemText}\n${casesText}`;
-    copyTextToClipboard(fullText, btn);
+    return `${stemText}\n${casesText}`;
+}
+
+function copyCase(btn) {
+    copyTextToClipboard(caseCopyText(btn.closest('.q-block')), btn);
 }
 
 /* ---- Global pen/eraser drawing (one page-wide layer, draw anywhere) ----
@@ -888,8 +891,10 @@ function fallbackCopy(text) {
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); } catch (e) {}
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta);
+    return ok;
 }
 
 
@@ -1445,9 +1450,7 @@ function togglePracticalAnswer(el) {
     syncNote(btn);
 }
 
-function copyPractical(btn) {
-    const block = btn.closest('.q-block');
-    if (!block) return;
+function practicalCopyText(block) {
     const lines = [];
     const head = block.querySelector('.q-text');
     if (head && !head.classList.contains('p-head--inline')) lines.push(head.textContent.trim());
@@ -1458,7 +1461,12 @@ function copyPractical(btn) {
         if (t) lines.push(t);
         it.querySelectorAll('.opts li').forEach(li => lines.push((li.dataset.original || li.textContent).trim()));
     });
-    copyTextToClipboard(lines.join('\n'), btn);
+    return lines.join('\n');
+}
+
+function copyPractical(btn) {
+    const block = btn.closest('.q-block');
+    if (block) copyTextToClipboard(practicalCopyText(block), btn);
 }
 
 function renderQuiz() {
@@ -1797,9 +1805,88 @@ function closeSearchBar() {
     handleSearch();
 }
 
+/* ===== Search bar command:  //copyall =====
+   Copies every question (with its options, never the answer) of what is currently selected:
+   All, a subject, a lecture (and the year, on pages that have the year filter). */
+const COPY_ALL_CMD = '//copyall';
+
+// true while the command is being typed, so the list does not jump to "No questions found"
+function isTypingCommand(term) {
+    return term.startsWith('//') && COPY_ALL_CMD.startsWith(term.trim());
+}
+
+/* The exam a question comes from, e.g. "Final _ 2024-2025" */
+function examLabel(item) {
+    if (item.__yearLabel) return item.__yearLabel;                        // linked year / subject pages
+    const y = YEARS.find(x => x.set.has(Number(item.n)));                 // pages with their own  years: [...]  list
+    return y ? y.label : String(QUIZ.year || '').trim();
+}
+
+function copyAllQuestions() {
+    const blockOf = new Map([...document.querySelectorAll('.q-block')].map(b => [b.dataset.qn, b]));
+    const groups = new Map();                                             // exam name -> its questions
+    // file order (not screen order), so a pinned question stays under its own exam in its own place
+    originalQuestionsOrder.filter(matchesFilters).forEach(item => {
+        const b = blockOf.get(String(item.n));
+        if (!b) return;
+        let text = b.classList.contains('p-block') ? practicalCopyText(b)
+                 : b.querySelector('.case-block') ? caseCopyText(b)
+                 : questionCopyText(b);
+        // subject pages number 1, 2, 3 ... on screen: copy the number written in the year file instead
+        const shown = String(qLabel(item)) + '.';
+        if (item.__yearNum != null && text.startsWith(shown)) text = item.__yearNum + '.' + text.slice(shown.length);
+        const label = examLabel(item);
+        if (!groups.has(label)) groups.set(label, []);
+        groups.get(label).push(text);
+    });
+    // same order as the year files are listed, with "Unknown Year" exams at the end
+    const isUnknown = label => /unknown/i.test(label) ? 1 : 0;
+    const text = [...groups.keys()].sort((a, b) => isUnknown(a) - isUnknown(b))
+        .map(label => (label ? label + '\n\n' : '') + groups.get(label).join('\n\n'))
+        .join('\n\n\n');
+
+    if (!text) { showCopyToast('Nothing to copy'); return; }
+
+    const done = () => showCopyToast('Copied');
+    const oldWay = () => { if (fallbackCopy(text)) done(); else showCopyToast('Copy failed'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(oldWay);
+    } else {
+        oldWay();
+    }
+}
+
+let copyToastTimer = null;
+function showCopyToast(message) {
+    let box = document.getElementById('copy-toast');
+    if (!box) {
+        box = document.createElement('div');
+        box.id = 'copy-toast';
+        box.className = 'copy-toast';
+        box.setAttribute('role', 'status');
+        document.body.appendChild(box);
+        box.offsetWidth;                      // lets the first appearance animate
+    }
+    box.textContent = message;
+    box.classList.add('show');
+    clearTimeout(copyToastTimer);
+    copyToastTimer = setTimeout(() => box.classList.remove('show'), 1800);
+}
+
+// 'input' (not only keyup) so that pasting the command works too
+document.addEventListener('input', function (e) {
+    const input = e.target;
+    if (input.id !== 'search-input' || input.value.trim().toLowerCase() !== COPY_ALL_CMD) return;
+    input.value = '';
+    handleSearch();
+    copyAllQuestions();
+    input.blur();                             // closes the phone keyboard, so the box is visible
+});
+
 let savedScrollY = null;
 function handleSearch() {
-    const term = document.getElementById('search-input').value.toLowerCase();
+    let term = document.getElementById('search-input').value.toLowerCase();
+    if (isTypingCommand(term)) term = "";
     // Remember where the user was before the search starts changing the list
     if (term !== "" && savedScrollY === null) savedScrollY = window.pageYOffset;
     const blocks = document.querySelectorAll('.q-block');
