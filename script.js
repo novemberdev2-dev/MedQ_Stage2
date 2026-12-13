@@ -587,7 +587,7 @@ msd: [
 
     { title: 'Physiology ⚡', links: [
       { label: 'Theory',   badge: '21 MCQs', href: 'MSD/MSD_Physiology.html' },
-      { label: 'Practice', badge: '4 Qs', href: 'MSD/MSD_Physiology_Practice.html' }
+      { label: 'Practice', badge: '5 Qs', href: 'MSD/MSD_Physiology_Practice.html' }
     ] },
    
 
