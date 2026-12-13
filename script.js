@@ -353,7 +353,7 @@ const ALL_SECTIONS = [
       
      { title: '2026-2027 Year Exam',     links: [
       { label: 'End-Block _ Theory', badge: '20 MCQs',  href: 'MSD/MSD_End-Block_2026-2027.html' },
-      { label: 'End-Block _ Practice', badge: '0 Qs',  href: 'MSD/MSD_End-Block_Practice_2026-2027.html' },
+      { label: 'End-Block _ Practice', badge: '10 Qs',  href: 'MSD/MSD_End-Block_Practice_2026-2027.html' },
      
       
     
@@ -553,58 +553,58 @@ const SUBJECT_CARDS_BY_SECTION = {
 msd: [
 
   { title: 'Microbiology 🦠', links: [
-      { label: 'Theory',   badge: '69 MCQs', href: 'MSD/MSD_Microbiology.html' },
-      { label: 'Practice', badge: '13 Qs', href: 'MSD/MSD_Microbiology_Practice.html' }
+      { label: 'Theory',   badge: '71 MCQs', href: 'MSD/MSD_Microbiology.html' },
+      { label: 'Practice', badge: '15 Qs', href: 'MSD/MSD_Microbiology_Practice.html' }
     ] },
 
   { title: 'Pathology 🔬', links: [
-      { label: 'Theory',   badge: '66 MCQs', href: 'MSD/MSD_Pathology.html' },
-      { label: 'Practice', badge: '9 Qs', href: 'MSD/MSD_Pathology_Practice.html' }
+      { label: 'Theory',   badge: '68 MCQs', href: 'MSD/MSD_Pathology.html' },
+      { label: 'Practice', badge: '10 Qs', href: 'MSD/MSD_Pathology_Practice.html' }
     ] },
 
     
 
    { title: 'Pharmacology 💊', links: [
-      { label: 'Theory',   badge: '66 MCQs', href: 'MSD/MSD_Pharmacology.html' },
-      { label: 'Practice', badge: '3 Qs', href: 'MSD/MSD_Pharmacology_Practice.html' }
+      { label: 'Theory',   badge: '70 MCQs', href: 'MSD/MSD_Pharmacology.html' },
+      { label: 'Practice', badge: '4 Qs', href: 'MSD/MSD_Pharmacology_Practice.html' }
     ] },
 
   
     { title: 'Anatomy 🦴', links: [
-      { label: 'Theory',   badge: '38 MCQs', href: 'MSD/MSD_Anatomy.html' },
-      { label: 'Practice', badge: '27 Qs', href: 'MSD/MSD_Anatomy_Practice.html' }
+      { label: 'Theory',   badge: '41 MCQs', href: 'MSD/MSD_Anatomy.html' },
+      { label: 'Practice', badge: '32 Qs', href: 'MSD/MSD_Anatomy_Practice.html' }
     ] },
   
   { title: 'Radiology 🩻', links: [
-      { label: 'Theory',   badge: '45 MCQs', href: 'MSD/MSD_Radiology.html' },
+      { label: 'Theory',   badge: '46 MCQs', href: 'MSD/MSD_Radiology.html' },
      { label: 'Practice', badge: '1 Q', href: 'MSD/MSD_Radiology_Practice.html' }
     ] },
   
      { title: 'Histology 🫁', links: [
-      { label: 'Theory',   badge: '26 MCQs', href: 'MSD/MSD_Histology.html' },
+      { label: 'Theory',   badge: '27 MCQs', href: 'MSD/MSD_Histology.html' },
       { label: 'Practice', badge: '1 Q', href: 'MSD/MSD_Histology_Practice.html' }
     ] },
 
     { title: 'Physiology ⚡', links: [
-      { label: 'Theory',   badge: '20 MCQs', href: 'MSD/MSD_Physiology.html' },
+      { label: 'Theory',   badge: '21 MCQs', href: 'MSD/MSD_Physiology.html' },
       { label: 'Practice', badge: '4 Qs', href: 'MSD/MSD_Physiology_Practice.html' }
     ] },
    
 
 
    { title: 'Dermatology ✨', links: [
-      { label: 'Theory',   badge: '9 MCQs', href: 'MSD/MSD_Dermatology.html' },
+      { label: 'Theory',   badge: '12 MCQs', href: 'MSD/MSD_Dermatology.html' },
        { label: 'Practice', badge: '1 Q', href: 'MSD/MSD_Dermatology_Practice.html' }
     ] },
 
  
     { title: 'Biochemistry 🧪', links: [
-      { label: 'Theory',   badge: '16 MCQs', href: 'MSD/MSD_Biochemistry.html' },
+      { label: 'Theory',   badge: '17 MCQs', href: 'MSD/MSD_Biochemistry.html' },
      
     ] },
   
   { title: 'Genetics 🧬', links: [
-      { label: 'Theory',   badge: '10 MCQs', href: 'MSD/MSD_Genetics.html' }
+      { label: 'Theory',   badge: '11 MCQs', href: 'MSD/MSD_Genetics.html' }
     ] },
 
 
@@ -628,7 +628,7 @@ msd: [
     ] },
   
     { title: 'Bioethics ⚖️', links: [
-      { label: 'Theory',   badge: '5 MCQs', href: 'MSD/MSD_Bioethics.html' }
+      { label: 'Theory',   badge: '6 MCQs', href: 'MSD/MSD_Bioethics.html' }
     ] },
 
      { title: 'Rheumatology 🦴', links: [
