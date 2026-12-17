@@ -11,7 +11,16 @@ document.addEventListener('keydown', function (e) {
   }
 });
 
-// ----- APP FEEL: block refreshing (keyboard + pull-to-refresh) -----
+// ----- HOME PAGE: no zooming (pinch, double-tap, ctrl + wheel / keys) -----
+['gesturestart', 'gesturechange', 'gestureend'].forEach(function (type) {
+  document.addEventListener(type, function (e) { e.preventDefault(); });
+});
+document.addEventListener('wheel', function (e) { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+document.addEventListener('keydown', function (e) {
+  if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) e.preventDefault();
+});
+
+// ----- APP FEEL: block refreshing (pull-to-refresh is blocked in style.css) -----
 document.addEventListener('keydown', function (e) {
   const key = e.key ? e.key.toLowerCase() : '';
   const ctrlOrCmd = e.ctrlKey || e.metaKey;
@@ -21,19 +30,6 @@ document.addEventListener('keydown', function (e) {
     return false;
   }
 }, true);
-
-(function blockPullToRefresh() {
-  let startY = 0;
-  document.addEventListener('touchstart', function (e) {
-    if (e.touches.length === 1) startY = e.touches[0].clientY;
-  }, { passive: true });
-  document.addEventListener('touchmove', function (e) {
-    if (e.touches.length !== 1) return;
-    const dy = e.touches[0].clientY - startY;
-    const atTop = (window.pageYOffset || document.documentElement.scrollTop || 0) <= 0;
-    if (atTop && dy > 0 && e.cancelable) e.preventDefault();   // pulling down at the very top = refresh gesture
-  }, { passive: false });
-})();
 
 // ----- PROTECTION: catch printing triggered via the browser's Print menu -----
 window.addEventListener('beforeprint', function () {
@@ -128,33 +124,144 @@ function toggleSettingsDropdown() {
   const dropdown = document.getElementById('settings-dropdown');
   const btn = document.getElementById('settings-btn');
   if (dropdown.classList.contains('open')) {
+    closeSetRows();
     dropdown.classList.remove('open');
     btn.classList.remove('dropdown-open');
   } else {
-    document.getElementById('filter-dropdown').classList.remove('open');
-    document.getElementById('filter-btn').classList.remove('dropdown-open');
-    closeModeDropdown();
+    closeSetRows();
+    renderSettings();
+    closeFilterDropdown();
     dropdown.classList.add('open');
     btn.classList.add('dropdown-open');
   }
 }
 
 function closeSettingsDropdown() {
-  document.getElementById('settings-dropdown').classList.remove('open');
+  const dropdown = document.getElementById('settings-dropdown');
+  if (dropdown.classList.contains('open')) closeSetMenu();
+  dropdown.classList.remove('open');
   document.getElementById('settings-btn').classList.remove('dropdown-open');
 }
 
-function updateSettingsThemeUI(isLight) {
-  document.getElementById('settings-icon-moon').style.display = isLight ? 'none' : '';
-  document.getElementById('settings-icon-sun').style.display  = isLight ? '' : 'none';
-  document.getElementById('settings-theme-label').textContent = isLight ? 'Light Mode' : 'Dark Mode';
-  document.getElementById('settings-theme-sub').textContent   = isLight ? 'Switch to dark' : 'Switch to light';
+// ----- settings values. The quiz pages read the same keys (see tools.js) -----
+const PREF_DEFAULTS = { theme: 'dark', draw_input: 'pencil', pen_color: 'red', pen_size: '30', eraser_size: '40', eraser_object: 'off', tools_side: 'left' };
+const PEN_COLORS = { red: '#d50000', black: '#000000', white: '#ffffff', blue: '#1e6fe0', green: '#1f9d45', yellow: '#f5c400' };
+
+function getPref(key) {
+  try { return localStorage.getItem('medq_' + key) || PREF_DEFAULTS[key]; } catch (e) { return PREF_DEFAULTS[key]; }
 }
 
-function toggleThemeFromSettings() {
-  const isLight = document.body.classList.toggle('light-mode');
-  localStorage.setItem('medq_theme', isLight ? 'light' : 'dark');
-  updateSettingsThemeUI(isLight);
+// shows the saved values in the Settings box
+function renderSettings() {
+  const cap = v => v.charAt(0).toUpperCase() + v.slice(1);
+  Object.keys(PREF_DEFAULTS).forEach(key => {
+    const value = getPref(key);
+    const isSize = key.endsWith('_size');
+    const label = document.getElementById('set-val-' + key);
+    if (label) label.textContent = isSize ? value + '%' : cap(value);
+    const range = document.getElementById('set-range-' + key);
+    if (range) {
+      range.value = value;
+      range.style.setProperty('--p', (range.value - range.min) / (range.max - range.min));   // blue part of the track
+    }
+    document.querySelectorAll('.set-opt[data-key="' + key + '"]').forEach(o => o.classList.toggle('selected', o.dataset.val === value));
+  });
+  const sw = document.getElementById('set-switch-eraser_object');
+  if (sw) sw.setAttribute('aria-checked', getPref('eraser_object') === 'on' ? 'true' : 'false');
+  const dot = document.getElementById('set-color-dot');
+  if (dot) dot.style.background = PEN_COLORS[getPref('pen_color')];
+}
+
+// opens one row (its choices or slider) and closes the others
+function toggleSetRow(key) {
+  document.querySelectorAll('.set-row[data-row]').forEach(row => {
+    row.classList.toggle('open', row.dataset.row === key && !row.classList.contains('open'));
+  });
+}
+
+function closeSetRows() {
+  closeSetMenu();
+  document.querySelectorAll('.set-row.open').forEach(row => row.classList.remove('open'));
+}
+
+// the small list that opens beside Mode / Color / Side
+function closeSetMenu() {
+  document.querySelectorAll('.set-menu.open').forEach(menu => menu.classList.remove('open'));
+  document.querySelectorAll('.set-head.list-open').forEach(head => head.classList.remove('list-open'));
+}
+
+function toggleSetMenu(key, btn) {
+  const menu = document.getElementById('set-menu-' + key);
+  const wasOpen = menu.classList.contains('open');
+  closeSetRows();
+  if (wasOpen) return;
+  const r = btn.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const w = menu.offsetWidth, h = menu.offsetHeight;
+  const below = r.bottom - 4;
+  const up = below + h > vh - 8 && r.top + 4 - h >= 8;
+  menu.style.left = Math.max(8, Math.min(r.right - w - 8, vw - w - 8)) + 'px';
+  menu.style.top = (up ? r.top + 4 - h : Math.max(8, Math.min(below, vh - h - 8))) + 'px';
+  menu.style.transformOrigin = up ? '85% 100%' : '85% 0';
+  menu.classList.add('open');
+  btn.classList.add('list-open');
+}
+
+document.addEventListener('click', function (e) {
+  if (e.target.closest && !e.target.closest('.set-menu, [data-menu]')) closeSetMenu();
+});
+document.addEventListener('scroll', function (e) {
+  if (!(e.target.closest && e.target.closest('.set-menu'))) closeSetMenu();
+}, true);
+window.addEventListener('resize', closeSetMenu);
+
+function toggleEraseObject() {
+  choosePref('eraser_object', getPref('eraser_object') === 'on' ? 'off' : 'on');
+}
+
+// ----- size sliders -----
+// only touches the number and the blue part, so it keeps up with the finger
+function setSize(key, value) {
+  const range = document.getElementById('set-range-' + key);
+  range.value = value;
+  range.style.setProperty('--p', (range.value - range.min) / (range.max - range.min));
+  document.getElementById('set-val-' + key).textContent = range.value + '%';
+  try { localStorage.setItem('medq_' + key, range.value); } catch (e) {}
+}
+
+// the handle jumps to the finger and follows it, wherever on the slider the drag starts
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.set-range').forEach(range => {
+    const key = range.id.replace('set-range-', '');
+    let pointer = null;
+    function follow(e) {
+      const r = range.getBoundingClientRect();
+      const thumb = parseFloat(getComputedStyle(range).getPropertyValue('--thumb')) || 0;
+      const scale = r.width / range.offsetWidth || 1;         // the box may still be growing open
+      const p = (e.clientX - r.left - thumb * scale / 2) / (r.width - thumb * scale);
+      const min = Number(range.min), max = Number(range.max);
+      setSize(key, Math.round(min + Math.max(0, Math.min(1, p)) * (max - min)));
+    }
+    range.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      pointer = e.pointerId;
+      try { range.setPointerCapture(pointer); } catch (err) {}
+      follow(e);
+    });
+    range.addEventListener('pointermove', e => { if (e.pointerId === pointer) follow(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type =>
+      range.addEventListener(type, () => { pointer = null; }));
+    // stop the browser's own (slower) touch dragging from fighting with this
+    range.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+  });
+});
+
+function choosePref(key, value) {
+  try { localStorage.setItem('medq_' + key, value); } catch (e) {}
+  if (key === 'theme') document.body.classList.toggle('light-mode', value === 'light');
+  renderSettings();
+  if (!key.endsWith('_size')) closeSetRows();   // the slider stays open while dragging
 }
 
 // ===== FILTER DROPDOWN =====
@@ -167,68 +274,83 @@ const FILTER_TYPE_MAP = {
   rs:  'Respiratory system'
 };
 
-// Pending selection while dropdown is open
-let _pendingFilter = null;
+// ===== FILTER BOX: Block (one or more) + Separated by (Year / Subject) =====
+// Same box as Settings. Every choice is applied and saved straight away.
+const BLOCK_LABELS = { ibs: 'IBS 🧪', msd: 'MSD 🦴', hp: 'HP 🩸', cvs: 'CVS 🫀', rs: 'RS 🫁' };
+
+function getSavedBlocks() {
+  try {
+    const v = JSON.parse(localStorage.getItem('medq_filter_v2') || 'null');
+    if (Array.isArray(v) && v.length && (v.includes('all') || v.every(k => BLOCK_LABELS[k]))) return v;
+  } catch (e) {}
+  return ['all'];
+}
+
+// shows the saved choices: ticks in the lists, and the text on the right of each row
+function renderFilterUI() {
+  const blocks = getSavedBlocks();
+  const isAll = blocks.includes('all');
+  document.querySelectorAll('#set-menu-f_block .set-opt').forEach(o =>
+    o.classList.toggle('selected', isAll ? o.dataset.val === 'all' : blocks.includes(o.dataset.val)));
+  // All -> "All" · one block -> its name · two or more -> just how many
+  document.getElementById('fval-block').textContent = isAll ? 'All' : (blocks.length === 1 ? BLOCK_LABELS[blocks[0]] : String(blocks.length));
+  const mode = getViewMode();
+  document.getElementById('fval-view').textContent = mode === 'subject' ? 'Subject' : 'Year';
+  document.querySelectorAll('#set-menu-f_view .set-opt').forEach(o => o.classList.toggle('selected', o.dataset.val === mode));
+}
+
+let _filterApplyTimer = 0;
+function toggleBlock(key) {
+  let list = getSavedBlocks();
+  if (key === 'all') {
+    list = ['all'];
+  } else {
+    list = list.filter(k => k !== 'all');
+    if (list.includes(key)) list = list.filter(k => k !== key); else list.push(key);
+    if (list.length === 0 || list.length === Object.keys(BLOCK_LABELS).length) list = ['all'];   // nothing or everything ticked = All
+  }
+  try { localStorage.setItem('medq_filter_v2', JSON.stringify(list)); } catch (e) {}
+  renderFilterUI();                       // the list stays open so more blocks can be ticked
+  clearTimeout(_filterApplyTimer);
+  _filterApplyTimer = setTimeout(() => applyFilter(list, false), 150);   // rebuild once, after the last tap
+}
+
+function chooseViewMode(mode) {
+  setViewMode(mode);
+  renderFilterUI();
+  renderAllSectionCards();
+  closeSetMenu();
+}
+
+function positionFilterPanel() {
+  const panel = document.getElementById('filter-panel');
+  const r = panel.parentElement.getBoundingClientRect();           // the filter icon
+  const vw = document.documentElement.clientWidth, w = panel.offsetWidth;
+  const left = Math.max(8, Math.min(r.right - w, vw - w - 8));      // under the icon, but never off the screen
+  panel.style.right = (r.right - left - w) + 'px';
+  panel.style.transformOrigin = (r.left + r.width / 2 - left) + 'px -29px';   // springs out of the icon
+}
 
 function toggleFilterDropdown() {
-  const dropdown = document.getElementById('filter-dropdown');
-  const btn = document.getElementById('filter-btn');
-  if (dropdown.classList.contains('open')) {
-    dropdown.classList.remove('open');
-    btn.classList.remove('dropdown-open');
-    _pendingFilter = null;
-  } else {
-    document.getElementById('settings-dropdown').classList.remove('open');
-    document.getElementById('settings-btn').classList.remove('dropdown-open');
-    closeModeDropdown();
-    // Initialise pending from saved
-    const saved = JSON.parse(localStorage.getItem('medq_filter_v2') || 'null') || ['all'];
-    _pendingFilter = saved.slice();
-    renderFilterPills();
-    dropdown.classList.add('open');
-    btn.classList.add('dropdown-open');
-  }
+  const panel = document.getElementById('filter-panel');
+  if (panel.classList.contains('open')) { closeFilterDropdown(); return; }
+  closeSettingsDropdown();
+  closeSetRows();
+  renderFilterUI();
+  positionFilterPanel();
+  panel.classList.add('open');
+  document.getElementById('filter-btn').classList.add('dropdown-open');
 }
 
-function renderFilterPills() {
-  const allPill = document.getElementById('fpill-all');
-  ['all','ibs','msd','hp','cvs','rs'].forEach(key => {
-    const el = document.getElementById('fpill-' + key);
-    if (!el) return;
-    el.classList.toggle('selected', _pendingFilter.includes(key));
-  });
-}
-
-function toggleFilterPill(key) {
-  if (key === 'all') {
-    _pendingFilter = ['all'];
-  } else {
-    // Remove 'all' if it's there
-    _pendingFilter = _pendingFilter.filter(k => k !== 'all');
-    if (_pendingFilter.includes(key)) {
-      _pendingFilter = _pendingFilter.filter(k => k !== key);
-      if (_pendingFilter.length === 0) _pendingFilter = ['all'];
-    } else {
-      _pendingFilter.push(key);
-    }
-  }
-  renderFilterPills();
-}
-
-function saveFilter() {
-  if (!_pendingFilter || _pendingFilter.length === 0) _pendingFilter = ['all'];
-  localStorage.setItem('medq_filter_v2', JSON.stringify(_pendingFilter));
-  document.getElementById('filter-dropdown').classList.remove('open');
+function closeFilterDropdown() {
+  const panel = document.getElementById('filter-panel');
+  if (panel.classList.contains('open')) closeSetMenu();
+  panel.classList.remove('open');
   document.getElementById('filter-btn').classList.remove('dropdown-open');
-  applyFilter(_pendingFilter, true);
-  _pendingFilter = null;
 }
-
-function cancelFilter() {
-  document.getElementById('filter-dropdown').classList.remove('open');
-  document.getElementById('filter-btn').classList.remove('dropdown-open');
-  _pendingFilter = null;
-}
+window.addEventListener('resize', function () {
+  if (document.getElementById('filter-panel').classList.contains('open')) positionFilterPanel();
+});
 
 // ===== SUBJECT DATA =====
 const ALL_SECTIONS = [
@@ -713,52 +835,13 @@ msd: [
 
 };
 
-// ===== VIEW MODE (global: By Year / By Subject, set from the header) =====
+// ===== VIEW MODE (By Year / By Subject, chosen in the Filter box: "Separated by") =====
 function getViewMode() {
   return localStorage.getItem('medq_view_mode') === 'subject' ? 'subject' : 'year';
 }
 
 function setViewMode(mode) {
   localStorage.setItem('medq_view_mode', mode);
-}
-
-function renderModeOptions() {
-  const mode = getViewMode();
-  const y = document.getElementById('mode-opt-year');
-  const sj = document.getElementById('mode-opt-subject');
-  if (y)  y.classList.toggle('selected', mode === 'year');
-  if (sj) sj.classList.toggle('selected', mode === 'subject');
-}
-
-function toggleModeDropdown() {
-  const dropdown = document.getElementById('mode-dropdown');
-  const btn = document.getElementById('mode-btn');
-  if (dropdown.classList.contains('open')) {
-    closeModeDropdown();
-    return;
-  }
-  // close the other header dropdowns
-  closeSettingsDropdown();
-  document.getElementById('filter-dropdown').classList.remove('open');
-  document.getElementById('filter-btn').classList.remove('dropdown-open');
-  _pendingFilter = null;
-  renderModeOptions();
-  dropdown.classList.add('open');
-  btn.classList.add('dropdown-open');
-}
-
-function closeModeDropdown() {
-  const dropdown = document.getElementById('mode-dropdown');
-  const btn = document.getElementById('mode-btn');
-  if (dropdown) dropdown.classList.remove('open');
-  if (btn) btn.classList.remove('dropdown-open');
-}
-
-function selectViewMode(mode) {
-  setViewMode(mode);
-  renderModeOptions();
-  renderAllSectionCards();
-  closeModeDropdown();
 }
 
 // "Not yet" block shown in the middle of a section that has no subject split yet
@@ -1030,13 +1113,8 @@ function applyFilter(activeKeys, animate) {
 document.addEventListener('click', function (e) {
   const settingsWrapper = document.querySelector('.settings-dropdown-wrapper');
   if (settingsWrapper && !settingsWrapper.contains(e.target)) closeSettingsDropdown();
-  const modeWrapper = document.querySelector('.mode-dropdown-wrapper');
-  if (modeWrapper && !modeWrapper.contains(e.target)) closeModeDropdown();
   const filterWrapper = document.querySelector('.filter-dropdown-wrapper');
-  if (filterWrapper && !filterWrapper.contains(e.target)) {
-    document.getElementById('filter-dropdown').classList.remove('open');
-    document.getElementById('filter-btn').classList.remove('dropdown-open');
-  }
+  if (filterWrapper && !filterWrapper.contains(e.target)) closeFilterDropdown();
 });
 
 // ===== INIT =====
@@ -1044,14 +1122,13 @@ window.onload = function () {
   document.documentElement.classList.remove('light-mode-pre');
 
   const savedTheme = localStorage.getItem('medq_theme');
-  if (savedTheme === 'light') { document.body.classList.add('light-mode'); updateSettingsThemeUI(true); }
-  else { updateSettingsThemeUI(false); }
+  if (savedTheme === 'light') document.body.classList.add('light-mode');
+  renderSettings();
 
   restoreProfile();
-  renderModeOptions();
+  renderFilterUI();
 
-  const savedFilter = JSON.parse(localStorage.getItem('medq_filter_v2') || 'null') || ['all'];
-  applyFilter(savedFilter, false);
+  applyFilter(getSavedBlocks(), false);
 };
 
 // ===== WARM-UP: pre-load the data of the linked pages in the background =====
@@ -1096,9 +1173,9 @@ window.onload = function () {
             });
           })
           .catch(function () {})
-          .then(next);
+          .then(function () { setTimeout(next, 250); });
       }
-      next(); next();
+      next();
     } catch (e) {}
   }
   function schedule() {
