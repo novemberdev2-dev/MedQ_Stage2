@@ -450,8 +450,6 @@ html.light-mode-pre body .filter-mode-option.selected .filter-mode-check::after 
   border-radius: 12px;
   padding: 12px;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-  transform: translateZ(0);
-  will-change: transform;
 }
 
 .subject-card:hover {
@@ -890,7 +888,7 @@ html.light-mode-pre body #mode-btn.dropdown-open svg { stroke: var(--text-main);
    never shows through and the light/dark switch stays one smooth fade. */
 .main-header {
   position: fixed; /* pinned to the screen: it never moves while scrolling */
-  top: 15px;
+  top: calc(15px + env(safe-area-inset-top, 0px));
   left: 15px;
   right: 15px;
   width: auto;
@@ -899,14 +897,11 @@ html.light-mode-pre body #mode-btn.dropdown-open svg { stroke: var(--text-main);
   border-color: transparent; /* the visible border is drawn by ::after, above the layers */
 }
 
-/* solid layer: same colour + timing as the body, also covers everything above the header */
-.main-header::before {
-  content: '';
-  position: absolute;
-  inset: -100px -1px -1px -1px; /* reaches well above the screen edge so nothing shows at the very top */
-  z-index: -2;
+/* solid strip from the very top of the screen down to the bottom of the header: cards never show above it */
+.top-cover {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  height: calc(15px + var(--header-h, 65px) + env(safe-area-inset-top, 0px));
   background-color: var(--bg-color);
-  border-radius: 0 0 var(--header-radius, 16px) var(--header-radius, 16px);
   transition: background-color 0.3s ease;
   pointer-events: none;
 }
@@ -926,7 +921,7 @@ html.light-mode-pre body #mode-btn.dropdown-open svg { stroke: var(--text-main);
 
 /* the fixed header no longer takes space in the page, so reserve it here
    (--header-h is measured by script.js; 65px is the fallback) */
-body { padding-top: calc(15px + var(--header-h, 65px) + 10px); }
+body { padding-top: calc(15px + var(--header-h, 65px) + 10px + env(safe-area-inset-top, 0px)); }
 
 /* ===== iOS-STYLE POPOVERS: settings box, "Filter" box, "Filter blocks" box =====
    Each box springs out of its own icon (the icons are 42px wide, so the icon centre is 21px
@@ -943,7 +938,6 @@ body { padding-top: calc(15px + var(--header-h, 65px) + 10px); }
   opacity: 0;
   transform: scale(0.45);
   transform-origin: calc(100% - 21px) 0;
-  will-change: transform, opacity;
   /* closing: quick, no bounce */
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.9, 0.6), opacity 0.16s ease-in 0.02s;
 }
@@ -1026,7 +1020,6 @@ html.light-mode-pre body .settings-item:not(:last-child) {
   opacity: 0;
   transform: scale(0.45);
   transform-origin: 36px -22px;          /* roughly where the profile picture sits, above the box */
-  will-change: transform, opacity;
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.9, 0.6), opacity 0.16s ease-in 0.02s;
 }
 #profile-modal-backdrop.open #profile-modal {
@@ -1077,8 +1070,6 @@ html.light-mode-pre body .card-pin-btn[data-pinned="true"] { color: #2e7d32; }
 /* Glass cards: the light sits INSIDE the card (no glow behind it, no colours). */
 .subject-card {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
   border: none;
   position: relative;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 18px rgba(255, 255, 255, 0.025);
@@ -1087,17 +1078,15 @@ html.light-mode-pre body .card-pin-btn[data-pinned="true"] { color: #2e7d32; }
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.035));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), inset 0 0 24px rgba(255, 255, 255, 0.045);
 }
-/* true hairline border (half a pixel on every screen): a 1px border drawn at double size, then scaled to 50% */
+/* hairline border */
 .subject-card::after {
   content: '';
   position: absolute;
   top: 0; left: 0;
-  width: 200%; height: 200%;
+  width: 100%; height: 100%;
   box-sizing: border-box;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 24px;
-  transform: scale(0.5);
-  transform-origin: 0 0;
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
   pointer-events: none;
   transition: border-color 0.2s ease;
 }
@@ -1106,8 +1095,6 @@ html.light-mode-pre body .card-pin-btn[data-pinned="true"] { color: #2e7d32; }
 body.light-mode .subject-card,
 html.light-mode-pre body .subject-card {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.55));
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
   border: none;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 18px rgba(255, 255, 255, 0.3);
 }
@@ -1139,7 +1126,6 @@ html.light-mode-pre body .subject-card:hover::after { border-color: rgba(0, 0, 0
   opacity: 0;
   transform: scale(0.45);
   transform-origin: calc(100% - 21px) 0;
-  will-change: transform, opacity;
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.9, 0.6), opacity 0.16s ease-in 0.02s;
 }
 .filter-dropdown.open,
@@ -1496,3 +1482,150 @@ html.light-mode-pre body .card-title-btn:hover { background: rgba(0,0,0,0.05); }
 /* name lines up with the links below: the hover box sticks out 8px to the left, the text itself stays in place
    (needs the extra selector so it beats ".card-header h1 { margin: 0 }") */
 .card-header h1.card-title-btn { margin: -4px 0 -4px -8px; }
+
+
+/* =====================================================================
+   SETTINGS BOX (grouped list)
+   ===================================================================== */
+.settings-dropdown.set-panel {
+  --set-bg: #1c1c1e; --set-group: #2c2c2e; --set-text: #f2f2f7; --set-dim: #9a9aa0;
+  --set-line: rgba(255,255,255,0.12); --set-rim: rgba(255,255,255,0.2);
+  width: min(310px, calc(100vw - 30px));
+  max-height: calc(100vh - var(--header-h, 65px) - 45px);
+  max-height: calc(100dvh - var(--header-h, 65px) - 45px);
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  box-sizing: border-box; padding: 10px 8px;
+  background: var(--set-bg); color: var(--set-text);
+  border: 1px solid var(--set-rim); border-radius: 22px;
+  text-align: left; cursor: default;
+}
+body.light-mode .settings-dropdown.set-panel,
+html.light-mode-pre body .settings-dropdown.set-panel {
+  --set-bg: #fbfcfe; --set-group: #e8e9eb; --set-text: #1c1c1e; --set-dim: #8a8a8e;
+  --set-line: rgba(0,0,0,0.1); --set-rim: #55585e;
+  background: var(--set-bg); border-color: var(--set-rim);
+}
+.set-panel:not(.open) { visibility: hidden; transition: transform 0.2s ease, opacity 0.16s ease, visibility 0s 0.2s; }
+.set-title { display: flex; justify-content: space-between; align-items: center; padding: 0 8px 0 10px; font-size: 1.15rem; font-weight: 500; }
+.set-close { width: 32px; height: 32px; padding: 0; border: none; border-radius: 50%; background: var(--set-group); color: var(--set-text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.set-close svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.set-section { padding: 16px 14px 8px; font-size: 0.9rem; }
+.set-group { background: var(--set-group); border-radius: 18px; }
+.set-row { display: block; position: relative; }
+.set-row + .set-row::before { content: ''; position: absolute; top: 0; left: 14px; right: 14px; height: 1px; background: var(--set-line); }
+.set-head { width: 100%; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 16px; border: none; background: transparent; color: var(--set-text); font: inherit; font-size: 0.95rem; text-decoration: none; cursor: pointer; }
+.set-value { display: flex; align-items: center; gap: 7px; color: var(--set-dim); }
+.set-handle { font-size: 0.82rem; }
+.set-chev { width: 16px; height: 16px; fill: none; stroke: var(--set-text); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s ease; }
+.set-head[data-menu] .set-chev { pointer-events: none; }
+.set-dot { width: 15px; height: 15px; border-radius: 50%; flex-shrink: 0; }
+.set-more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.22s ease, visibility 0s 0.22s; }
+.set-row.open .set-more { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.22s ease; }
+.set-more-inner { overflow: hidden; min-height: 0; }
+.set-menu {
+  position: fixed; z-index: 100000; box-sizing: border-box;
+  width: 210px; max-height: calc(100vh - 16px); overflow-y: auto; padding: 6px;
+  background: #2c2c2e; color: #f2f2f7; text-align: left;
+  border: 1px solid rgba(255,255,255,0.14); border-radius: 18px;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.5);
+  opacity: 0; visibility: hidden; transform: scale(0.85);
+  transition: transform 0.16s ease, opacity 0.14s ease, visibility 0s 0.16s;
+}
+.set-menu.open {
+  opacity: 1; visibility: visible; transform: scale(1);
+  transition: transform 0.3s cubic-bezier(0.22, 1.32, 0.36, 1), opacity 0.14s ease;
+}
+body.light-mode .set-menu { background: #ffffff; color: #111111; border-color: rgba(0,0,0,0.16); box-shadow: 0 14px 36px rgba(20,24,40,0.16); }
+.set-opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 0 14px; border: none; border-radius: 10px; background: transparent; color: inherit; font: inherit; font-size: 0.95rem; text-align: left; cursor: pointer; }
+.set-opt:hover { background: rgba(128,128,128,0.14); }
+.set-check { width: 18px; height: 18px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+.set-opt.selected .set-check { visibility: visible; }
+.set-slider { display: flex; align-items: center; gap: 12px; padding: 0 16px 8px; }
+.set-end { flex-shrink: 0; border-radius: 50%; background: var(--set-dim); }
+.set-end-small { width: 6px; height: 6px; }
+.set-end-big { width: 16px; height: 16px; }
+/* slider: thin track, solid white pill handle */
+.set-range {
+  --p: 0; --thumb: 36px; --rest: rgba(255,255,255,0.22);
+  flex: 1; min-width: 0; width: 100%; height: 46px; margin: 0; padding: 0;
+  -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; touch-action: none; outline: none;
+}
+body.light-mode .set-range, html.light-mode-pre body .set-range { --rest: #cdced2; }
+.set-range::-webkit-slider-runnable-track {
+  height: 8px; border-radius: 999px;
+  background:
+    radial-gradient(circle at calc(var(--thumb) / 2 + var(--p) * (100% - var(--thumb))) 50%, #007aff 4px, transparent 4.5px),   /* rounded end of the blue */
+    linear-gradient(to right, #007aff calc(var(--thumb) / 2 + var(--p) * (100% - var(--thumb))), var(--rest) 0);
+}
+.set-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+  width: var(--thumb); height: 22px; margin-top: -7px; border-radius: 999px;
+  border: none; background: #ffffff;
+  box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 3px 10px rgba(0,0,0,0.22);
+  transition: transform 0.2s cubic-bezier(0.22, 1.32, 0.36, 1);
+}
+.set-range:active::-webkit-slider-thumb { transform: scale(1.12); }
+.set-range::-moz-range-track { height: 8px; border-radius: 999px; background: var(--rest); }
+.set-range::-moz-range-progress { height: 8px; border-radius: 999px; background: #007aff; }
+.set-range::-moz-range-thumb {
+  box-sizing: border-box; width: var(--thumb); height: 22px; border-radius: 999px;
+  border: none; background: #ffffff; box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+}
+.set-row.open .set-chev { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .set-more, .set-chev, .set-menu, .set-menu.open { transition: none; } }
+.set-switch { position: relative; flex-shrink: 0; width: 48px; height: 28px; border-radius: 999px; background: rgba(128,128,128,0.45); transition: background-color 0.2s ease; }
+.set-switch::after { content: ''; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.2s ease, background-color 0.2s ease; }
+[aria-checked="true"] .set-switch { background: #5e9eff; }
+[aria-checked="true"] .set-switch::after { transform: translateX(20px); background: #002d75; }
+
+/* same frosted glass as the other boxes */
+.settings-dropdown.set-panel,
+.set-menu {
+  --set-bg: rgba(255,255,255,0.08); --set-group: rgba(255,255,255,0.09);
+  background: rgba(28, 28, 30, 0.72);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+body.light-mode .settings-dropdown.set-panel,
+html.light-mode-pre body .settings-dropdown.set-panel,
+body.light-mode .set-menu {
+  --set-bg: rgba(255,255,255,0.6); --set-group: rgba(120,124,135,0.13); --set-dim: #66666b;
+  background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(242,243,247,0.46));
+  -webkit-backdrop-filter: blur(30px) saturate(210%);
+  backdrop-filter: blur(30px) saturate(210%);
+  border-color: rgba(0,0,0,0.14);
+}
+
+/* "Settings" and the close button stay put; the list scrolls and fades out under them
+   (same as the Subject and Lecture lists) */
+.settings-dropdown.set-panel { --set-head: 52px; padding: 0; max-height: none; overflow: hidden; }
+.set-panel .set-title { position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: var(--set-head); box-sizing: border-box; padding: 0 16px 0 18px; }
+.set-scroll {
+  box-sizing: border-box;
+  max-height: calc(100vh - var(--header-h, 65px) - 47px);
+  max-height: calc(100dvh - var(--header-h, 65px) - 47px);
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  padding: var(--set-head) 8px 10px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent calc(var(--set-head) - 12px), #000 calc(var(--set-head) + 1px));
+  mask-image: linear-gradient(to bottom, transparent 0, transparent calc(var(--set-head) - 12px), #000 calc(var(--set-head) + 1px));
+}
+.set-scroll > .set-section:first-child { padding-top: 6px; }
+
+/* closed popups are switched off completely, so their blur costs nothing while scrolling */
+.settings-dropdown:not(.open),
+.filter-dropdown:not(.open) { visibility: hidden; transition: transform 0.2s ease, opacity 0.16s ease, visibility 0s 0.2s; }
+#profile-modal-backdrop:not(.open) { visibility: hidden; transition: background-color 0.3s ease, visibility 0s 0.3s; }
+/* touch screens: a tapped card doesn't stay lifted */
+@media (hover: none) { .subject-card:hover { transform: none; } }
+
+/* notched phones held sideways: keep the header and cards clear of the notch */
+.main-header { left: max(15px, env(safe-area-inset-left, 0px)); right: max(15px, env(safe-area-inset-right, 0px)); }
+body { padding-left: max(15px, env(safe-area-inset-left, 0px)); padding-right: max(15px, env(safe-area-inset-right, 0px)); }
+
+/* home page: no pinch-zoom or double-tap zoom (iPad Safari ignores the viewport setting, so this is needed too) */
+html { touch-action: pan-x pan-y; }
+
+/* ===== FILTER BOX (same box as Settings) + turning arrows ===== */
+.filter-panel .set-group { margin-top: 10px; }
+/* the arrow of a row turns while its small list is open, and turns back when it closes (same as the Size rows) */
+.set-head.list-open .set-chev { transform: rotate(180deg); }
