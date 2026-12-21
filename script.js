@@ -110,6 +110,11 @@ document.addEventListener('DOMContentLoaded', function () {
     reader.readAsDataURL(file);
     this.value = '';
   });
+
+  // tapping the Name row selects the old name, so typing replaces it; Enter saves
+  const nameInput = document.getElementById('pm-name-input');
+  nameInput.addEventListener('focus', function () { setTimeout(function () { nameInput.select(); }, 0); });
+  nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') saveProfile(); });
 });
 
 function restoreProfile() {
