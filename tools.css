@@ -1565,3 +1565,14 @@
 
 /* closed lists are switched off completely, so their blur costs nothing while scrolling */
 .lecture-dropdown:not(.open) { visibility: hidden; transition: transform 0.2s ease, opacity 0.16s ease, visibility 0s 0.2s; }
+
+/* ===== Close (X) of the Subject / Year / Lectures lists: same as Settings and Filter ===== */
+.dropdown-close-btn,
+.dropdown-close-btn:hover,
+[data-theme="light"] .dropdown-close-btn:hover {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: rgba(255,255,255,0.09); color: #f2f2f7;
+}
+[data-theme="light"] .dropdown-close-btn,
+[data-theme="light"] .dropdown-close-btn:hover { background: rgba(120,124,135,0.13); color: #1c1c1e; }
+.dropdown-close-btn svg { width: 13px; height: 13px; stroke-width: 3.6; }
