@@ -531,84 +531,44 @@ html.light-mode-pre body .mcq-link:hover { color: black; }
 #profile-modal-backdrop.open { opacity: 1; pointer-events: all; }
 
 #profile-modal {
-  background: #111111;
-  border: 1px solid rgba(255,255,255,0.13);
-  border-radius: 14px;
-  padding: 20px;
-  width: 260px;
-  box-shadow: 0 16px 48px rgba(0,0,0,0.7);
+  --pm-bg: rgba(28,28,30,0.9); --pm-rim: rgba(255,255,255,0.2); --pm-group: rgba(255,255,255,0.09);
+  --pm-text: #f2f2f7; --pm-dim: #9a9aa0; --pm-line: rgba(255,255,255,0.12); --pm-link: #4cc2d0;
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  box-sizing: border-box; width: min(320px, calc(100vw - 30px));
+  padding: 18px 16px 16px;
+  border: 1px solid var(--pm-rim);
+  color: var(--pm-text);
+}
+body.light-mode #profile-modal,
+html.light-mode-pre body #profile-modal {
+  --pm-bg: rgba(252,252,253,0.94); --pm-rim: #1c1c1e; --pm-group: #e8e8e9;
+  --pm-text: #1c1c1e; --pm-dim: #86868a; --pm-line: rgba(0,0,0,0.1); --pm-link: #0f7785;
 }
 
-.pm-title {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #666;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: 0 0 16px 0;
-}
-
-.pm-image-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-
-.pm-avatar-preview {
-  width: 52px; height: 52px; border-radius: 50%;
-  border: 1.5px solid rgba(255,255,255,0.15);
-  overflow: hidden; flex-shrink: 0; background: #222;
-}
-
+.pm-avatar-preview { width: 116px; height: 116px; border-radius: 50%; overflow: hidden; background: #000; }
 .pm-avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
 
 .pm-pick-btn {
-  flex: 1; padding: 9px 12px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 6px; color: #ccc;
-  font-size: 0.82rem; font-weight: 600; text-align: center;
-  transition: background 0.15s ease, border-color 0.15s ease;
-  cursor: pointer;
+  margin: 12px 0 22px; padding: 4px 10px; border: none; background: transparent;
+  color: var(--pm-link); font: inherit; font-size: 1.05rem; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-.pm-pick-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.22); color: #fff; }
-
-.pm-label {
-  font-size: 0.75rem; font-weight: 600; color: #555;
-  margin-bottom: 7px; display: block;
-  letter-spacing: 0.04em; text-transform: uppercase;
+.pm-group { align-self: stretch; background: var(--pm-group); border-radius: 16px; }
+.pm-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 48px; padding: 0 18px; position: relative; font-size: 0.98rem;
 }
-
+.pm-row + .pm-row::before { content: ''; position: absolute; top: 0; left: 12px; right: 12px; height: 1px; background: var(--pm-line); }
+label.pm-row { cursor: text; }
 .pm-input {
-  width: 100%; padding: 10px 12px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 6px; color: #f1f5f9;
-  font-size: 0.9rem; font-family: 'Segoe UI', Roboto, sans-serif;
-  outline: none; transition: border-color 0.15s ease, background 0.15s ease;
-  margin-bottom: 18px;
+  flex: 1; min-width: 0; padding: 0; border: none; outline: none; background: transparent;
+  text-align: right; color: var(--pm-dim); font: inherit; font-size: 16px;  /* 16px: iPhone doesn't zoom in */
+  -webkit-user-select: text; user-select: text;
 }
-
-.pm-input:focus { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); }
-
-.pm-actions { display: flex; gap: 8px; }
-
-.pm-btn {
-  flex: 1; padding: 10px; border-radius: 8px;
-  font-size: 0.85rem; font-weight: 700; border: none;
-  transition: background 0.15s ease, transform 0.1s ease;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.pm-btn:active { transform: scale(0.97); }
-
-.pm-btn-cancel {
-  background: rgba(255,255,255,0.07); color: #888;
-  border: 1px solid rgba(255,255,255,0.08);
-}
-.pm-btn-cancel:hover { background: rgba(255,255,255,0.11); color: #bbb; }
-
-.pm-btn-save { background: #f1f5f9; color: #111; }
-.pm-btn-save:hover { background: #ffffff; }
+.pm-input:focus { color: var(--pm-text); }
+.pm-fixed { color: var(--pm-dim); }
 
 #profile-file-input { display: none; }
 
@@ -932,8 +892,7 @@ body { padding-top: calc(15px + var(--header-h, 65px) + 10px + env(safe-area-ins
   background: rgba(28, 28, 30, 0.78);
   -webkit-backdrop-filter: blur(28px) saturate(180%);
   backdrop-filter: blur(28px) saturate(180%);
-  border-color: rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
+  border-radius: 24px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
   opacity: 0;
   transform: scale(0.45);
@@ -1011,11 +970,10 @@ html.light-mode-pre body .settings-item:not(:last-child) {
 #profile-modal-backdrop.open { background: rgba(0, 0, 0, 0.45); }
 
 #profile-modal {
-  background: rgba(28, 28, 30, 0.78);
+  background: var(--pm-bg);
   -webkit-backdrop-filter: blur(28px) saturate(180%);
   backdrop-filter: blur(28px) saturate(180%);
-  border-color: rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
+  border-radius: 24px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
   opacity: 0;
   transform: scale(0.45);
@@ -1027,8 +985,8 @@ html.light-mode-pre body .settings-item:not(:last-child) {
   transform: scale(1);
   transition: transform 0.5s cubic-bezier(0.22, 1.32, 0.36, 1), opacity 0.18s ease-out;
 }
-#profile-modal > * { opacity: 0; transition: opacity 0.1s ease; }
-#profile-modal-backdrop.open #profile-modal > * { opacity: 1; transition: opacity 0.28s ease 0.06s; }
+#profile-modal > *, #profile-modal .pm-btn { opacity: 0; transition: opacity 0.1s ease; }
+#profile-modal-backdrop.open #profile-modal > *, #profile-modal-backdrop.open #profile-modal .pm-btn { opacity: 1; transition: opacity 0.28s ease 0.06s; }
 
 @media (prefers-reduced-motion: reduce) {
   #profile-modal, #profile-modal-backdrop.open #profile-modal { transform: none; transition: opacity 0.15s ease; }
@@ -1454,19 +1412,19 @@ body.light-mode .item-menu-opt:hover,
 html.light-mode-pre body .item-menu-opt:hover { background: rgba(0,0,0,0.06); }
 .item-menu-opt svg { width: 18px; height: 18px; flex-shrink: 0; display: block; }
 
-/* ===== Edit Profile: round icon buttons for Cancel / Save (same as "Filter blocks") ===== */
-.pm-actions { justify-content: flex-end; gap: 8px; }
+/* ===== Edit Profile: round X (top left) and check (top right) ===== */
+.pm-actions { display: contents; }
 .pm-actions .pm-btn {
-  flex: 0 0 42px; width: 42px; height: 42px; padding: 0; border: none; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
+  position: absolute; top: 10px; width: 32px; height: 32px; padding: 0; border: none; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  background: var(--pm-group); color: var(--pm-text); -webkit-tap-highlight-color: transparent;
 }
+.pm-actions .pm-btn:active { transform: scale(0.95); }
+.pm-actions .pm-btn-cancel { left: 8px; }
+.pm-actions .pm-btn-save { right: 8px; }
 .pm-actions .pm-btn svg { display: block; pointer-events: none; }
-.pm-actions .pm-btn-save svg { width: 20px; height: 20px; }
-.pm-actions .pm-btn-cancel svg { width: 18px; height: 18px; }
-.pm-actions .pm-btn-cancel { background: rgba(255,255,255,0.08); color: #ccc; }
-.pm-actions .pm-btn-cancel:hover { background: rgba(255,255,255,0.16); color: #ccc; }
-.pm-actions .pm-btn-save { background: #D5D5D5; color: #111; }
-.pm-actions .pm-btn-save:hover { background: #e6e6e6; color: #111; }
+.pm-actions .pm-btn-save svg { width: 19px; height: 19px; }
+.pm-actions .pm-btn-cancel svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 
 
 /* ===== Card name is the button that opens the Pin / Done menu ===== */
