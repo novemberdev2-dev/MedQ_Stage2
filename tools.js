@@ -1966,14 +1966,21 @@ function closeSearchBar() {
     handleSearch();
 }
 
-/* ===== Search bar command:  //copyall =====
+/* ===== Search bar commands:  //cpa2003  and  //rma =====
+
+   //cpa2003
    Copies every question (with its options, never the answer) of what is currently selected:
-   All, a subject, a lecture (and the year, on pages that have the year filter). */
-const COPY_ALL_CMD = '//copyall';
+   All, a subject, a lecture (and the year, on pages that have the year filter).
+
+   //rma
+   Removes the drawings of what is currently selected, the same way. No undo. */
+const COPY_ALL_CMD = '//cpa2003';
+const REMOVE_DRAWINGS_CMD = '//rma';
+const SEARCH_COMMANDS = [COPY_ALL_CMD, REMOVE_DRAWINGS_CMD];
 
 // true while the command is being typed, so the list does not jump to "No questions found"
 function isTypingCommand(term) {
-    return term.startsWith('//') && COPY_ALL_CMD.startsWith(term.trim());
+    return term.startsWith('//') && SEARCH_COMMANDS.some(cmd => cmd.startsWith(term.trim()));
 }
 
 /* The exam a question comes from, e.g. "Final _ 2024-2025" */
@@ -2017,6 +2024,21 @@ function copyAllQuestions() {
     }
 }
 
+function removeDrawings() {
+    const keys = Object.keys(drawingsStore);
+    // nothing filtered out = All: clear everything saved for this page
+    const isAll = originalQuestionsOrder.every(matchesFilters);
+    const selected = new Set(originalQuestionsOrder.filter(matchesFilters).map(item => String(item.n)));
+    const doomed = keys.filter(n => (isAll || selected.has(n)) && drawingsStore[n].length);
+
+    if (!doomed.length) { showCopyToast('No drawings to remove'); return; }
+
+    doomed.forEach(n => delete drawingsStore[n]);
+    saveDrawings(true);                       // save now, so they don't come back after a reload
+    redrawAll();
+    showCopyToast('Drawings removed');
+}
+
 let copyToastTimer = null;
 function showCopyToast(message) {
     let box = document.getElementById('copy-toast');
@@ -2037,10 +2059,13 @@ function showCopyToast(message) {
 // 'input' (not only keyup) so that pasting the command works too
 document.addEventListener('input', function (e) {
     const input = e.target;
-    if (input.id !== 'search-input' || input.value.trim().toLowerCase() !== COPY_ALL_CMD) return;
+    if (input.id !== 'search-input') return;
+    const cmd = input.value.trim().toLowerCase();
+    if (!SEARCH_COMMANDS.includes(cmd)) return;
     input.value = '';
     handleSearch();
-    copyAllQuestions();
+    if (cmd === COPY_ALL_CMD) copyAllQuestions();
+    else removeDrawings();
     input.blur();                             // closes the phone keyboard, so the box is visible
 });
 
