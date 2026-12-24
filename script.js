@@ -498,6 +498,7 @@ const ALL_SECTIONS = [
       { title: 'Unknown Year Exam',     links: [
       { label: 'Final', badge: '34 MCQs',  href: 'HP/HP_Final_Unknown-Year.html' },
       { label: 'Final or End-Block', badge: '117 MCQs',  href: 'HP/HP_Final-or-End-Block_Unknown-Year.html' },
+      { label: 'Quiz or Past paper', badge: '27 MCQs',  href: 'HP/HP_Quiz-or-Pastpaper_Unknown-Year.html' },
     
     ] },
 
