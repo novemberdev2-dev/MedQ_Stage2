@@ -794,7 +794,7 @@ msd: [
     
 
      { title: 'Microbiology 🦠', links: [
-      { label: 'Theory',   badge: '27 MCQs', href: 'HP/HP_Microbiology.html' },
+      { label: 'Theory',   badge: '54 MCQs', href: 'HP/HP_Microbiology.html' },
       { label: 'Practice', badge: '6 Qs', href: 'HP/HP_Microbiology_Practice.html' }
     ] },
 
